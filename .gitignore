@@ -1,0 +1,33 @@
+##  ATC-pie files NOT to track (!except)  ##
+
+CONFIG/main-stylesheet.qss
+CONFIG/dock-layout.bin
+CONFIG/colours.conf
+CONFIG/text-radio-messages.conf
+CONFIG/settings.conf
+CONFIG/CTR-positions.conf
+
+CONFIG/nav/navaid.dat
+CONFIG/nav/fix.dat
+CONFIG/nav/awy.dat
+CONFIG/nav/AD-positions
+CONFIG/nav/AD-entry-exit
+CONFIG/nav/route-presets
+
+CONFIG/bg/*
+!CONFIG/bg/README
+
+CONFIG/ad/*.dat
+CONFIG/elev/*.elev
+CONFIG/loc/*.conf
+CONFIG/phon/navpoints-*.phon
+
+OUTPUT/*
+!OUTPUT/README
+
+
+# Python/dev directories
+
+.*
+**/__pycache__
+venv
