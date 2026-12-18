@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>startFsdDialog</class>
+ <widget class="QDialog" name="startFsdDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>521</width>
+    <height>281</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Connect to FSD server</string>
+  </property>
+  <layout class="QGridLayout" name="gridLayout">
+   <item row="0" column="0">
+    <widget class="QGroupBox" name="groupBox_2">
+     <property name="title">
+      <string>Session options</string>
+     </property>
+     <layout class="QFormLayout" name="formLayout">
+      <item row="0" column="0">
+       <widget class="QLabel" name="label">
+        <property name="text">
+         <string>Callsign:</string>
+        </property>
+        <property name="buddy">
+         <cstring>callsign_edit</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QLineEdit" name="callsign_edit"/>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="label_4">
+        <property name="text">
+         <string>Visibility range:</string>
+        </property>
+        <property name="buddy">
+         <cstring>visibilityRange_edit</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QSpinBox" name="visibilityRange_edit">
+        <property name="toolTip">
+         <string>Range up to which the server will be informing us of traffic and connections (different from map and radar ranges)</string>
+        </property>
+        <property name="suffix">
+         <string> NM</string>
+        </property>
+        <property name="minimum">
+         <number>10</number>
+        </property>
+        <property name="maximum">
+         <number>600</number>
+        </property>
+        <property name="singleStep">
+         <number>10</number>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="label_2">
+        <property name="text">
+         <string>Facility type:</string>
+        </property>
+        <property name="buddy">
+         <cstring>facilityType_select</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QComboBox" name="facilityType_select">
+        <item>
+         <property name="text">
+          <string>FSS</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>DEL</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>GND</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>TWR</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>APP</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>CTR</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item row="3" column="1">
+       <widget class="QSpinBox" name="voicePort_edit">
+        <property name="toolTip">
+         <string>Choose a different port for each client if you are connecting more than one from the same host.</string>
+        </property>
+        <property name="maximum">
+         <number>65535</number>
+        </property>
+       </widget>
+      </item>
+      <item row="3" column="0">
+       <widget class="QLabel" name="label_5">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="text">
+         <string>Voice UDP port:</string>
+        </property>
+        <property name="buddy">
+         <cstring>voicePort_edit</cstring>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item row="3" column="0" colspan="2">
+    <widget class="QDialogButtonBox" name="buttonBox">
+     <property name="standardButtons">
+      <set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set>
+     </property>
+    </widget>
+   </item>
+   <item row="2" column="0">
+    <widget class="QPushButton" name="voiceSettings_button">
+     <property name="text">
+      <string>Radio/phone settings...</string>
+     </property>
+    </widget>
+   </item>
+   <item row="1" column="0">
+    <widget class="QPushButton" name="fsdSettings_button">
+     <property name="toolTip">
+      <string>Start an FSD network session</string>
+     </property>
+     <property name="text">
+      <string>FSD system settings...</string>
+     </property>
+    </widget>
+   </item>
+   <item row="0" column="1" rowspan="3">
+    <widget class="QGroupBox" name="subSystems_box">
+     <property name="title">
+      <string>Enable sub-systems</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout">
+      <item>
+       <widget class="QCheckBox" name="use_FGComMumble_tickBox">
+        <property name="toolTip">
+         <string>Enables integrated radios, RDF, ATIS recording (if unticked, third-party software is assumed responsive to PTT).</string>
+        </property>
+        <property name="text">
+         <string>FGCom-mumble radio</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QCheckBox" name="use_phoneLines_tickBox">
+        <property name="text">
+         <string>ATC phone lines</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QCheckBox" name="use_HoppieAcars_tickBox">
+        <property name="toolTip">
+         <string>Enables CPDLC</string>
+        </property>
+        <property name="text">
+         <string>Hoppie's ACARS service</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <tabstops>
+  <tabstop>callsign_edit</tabstop>
+  <tabstop>facilityType_select</tabstop>
+  <tabstop>visibilityRange_edit</tabstop>
+  <tabstop>voicePort_edit</tabstop>
+  <tabstop>fsdSettings_button</tabstop>
+  <tabstop>voiceSettings_button</tabstop>
+  <tabstop>use_FGComMumble_tickBox</tabstop>
+  <tabstop>use_phoneLines_tickBox</tabstop>
+  <tabstop>use_HoppieAcars_tickBox</tabstop>
+ </tabstops>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>buttonBox</sender>
+   <signal>rejected()</signal>
+   <receiver>startFsdDialog</receiver>
+   <slot>reject()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>437</x>
+     <y>467</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>408</x>
+     <y>476</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
+</ui>

@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>startSoloAdDialog</class>
+ <widget class="QDialog" name="startSoloAdDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>658</width>
+    <height>254</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Start a solo airport session</string>
+  </property>
+  <layout class="QGridLayout" name="gridLayout">
+   <item row="0" column="0">
+    <widget class="QGroupBox" name="atcPositions_box">
+     <property name="title">
+      <string>ATC positions</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout">
+      <item>
+       <widget class="QCheckBox" name="GND_tickBox">
+        <property name="text">
+         <string>GND: control the ground moving area</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QCheckBox" name="TWR_tickBox">
+        <property name="text">
+         <string>TWR: control runways</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QCheckBox" name="APP_tickBox">
+        <property name="text">
+         <string>APP: vector arrivals onto their final leg</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QCheckBox" name="DEP_tickBox">
+        <property name="text">
+         <string>DEP: vector departures to their first waypoint</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item row="0" column="1" rowspan="2">
+    <widget class="Line" name="line_2">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+    </widget>
+   </item>
+   <item row="1" column="2">
+    <layout class="QFormLayout" name="formLayout">
+     <item row="0" column="0">
+      <widget class="QLabel" name="label">
+       <property name="text">
+        <string>Initial traffic count:</string>
+       </property>
+       <property name="buddy">
+        <cstring>initTrafficCount_edit</cstring>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="1">
+      <widget class="QSpinBox" name="initTrafficCount_edit">
+       <property name="value">
+        <number>2</number>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item row="0" column="2">
+    <widget class="QGroupBox" name="groupBox">
+     <property name="title">
+      <string>Recommended checks</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout_2">
+      <item>
+       <widget class="QLabel" name="label_3">
+        <property name="font">
+         <font>
+          <italic>true</italic>
+         </font>
+        </property>
+        <property name="text">
+         <string>These settings can be changed during the session, but they also affect the starting configuration.</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="simOptions_button">
+        <property name="toolTip">
+         <string>Initial traffic will be spawned according to these settings.</string>
+        </property>
+        <property name="text">
+         <string>Solo simulation options...</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="tkofLdgSurfaces_button">
+        <property name="toolTip">
+         <string>Initial wind will be favourable to selected runways if any, randomised otherwise.</string>
+        </property>
+        <property name="text">
+         <string>TKOF/LDG surfaces use...</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item row="1" column="0">
+    <widget class="QPushButton" name="soloSettings_button">
+     <property name="text">
+      <string>Solo system settings...</string>
+     </property>
+    </widget>
+   </item>
+   <item row="2" column="0" colspan="3">
+    <widget class="QDialogButtonBox" name="buttonBox">
+     <property name="standardButtons">
+      <set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <tabstops>
+  <tabstop>GND_tickBox</tabstop>
+  <tabstop>TWR_tickBox</tabstop>
+  <tabstop>APP_tickBox</tabstop>
+  <tabstop>DEP_tickBox</tabstop>
+  <tabstop>soloSettings_button</tabstop>
+  <tabstop>simOptions_button</tabstop>
+  <tabstop>tkofLdgSurfaces_button</tabstop>
+  <tabstop>initTrafficCount_edit</tabstop>
+ </tabstops>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>buttonBox</sender>
+   <signal>rejected()</signal>
+   <receiver>startSoloAdDialog</receiver>
+   <slot>reject()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>237</x>
+     <y>310</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>229</x>
+     <y>319</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
+</ui>

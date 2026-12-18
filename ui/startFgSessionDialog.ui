@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>startFgSessionDialog</class>
+ <widget class="QDialog" name="startFgSessionDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>545</width>
+    <height>215</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Join a FlightGear network</string>
+  </property>
+  <layout class="QGridLayout" name="gridLayout">
+   <item row="1" column="0">
+    <widget class="QPushButton" name="fgSettings_button">
+     <property name="toolTip">
+      <string>Start a FlightGear network session</string>
+     </property>
+     <property name="text">
+      <string>FlightGear system settings...</string>
+     </property>
+    </widget>
+   </item>
+   <item row="0" column="0">
+    <widget class="QGroupBox" name="groupBox">
+     <property name="title">
+      <string>Session options</string>
+     </property>
+     <layout class="QFormLayout" name="formLayout">
+      <item row="0" column="0">
+       <widget class="QLabel" name="label_4">
+        <property name="text">
+         <string>Callsign:</string>
+        </property>
+        <property name="buddy">
+         <cstring>callsign_edit</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QLineEdit" name="callsign_edit">
+        <property name="toolTip">
+         <string>Typically starts with a 4-letter ICAO code, and must be unique on the joined network.</string>
+        </property>
+        <property name="maxLength">
+         <number>7</number>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="label_3">
+        <property name="text">
+         <string>Local UDP port:</string>
+        </property>
+        <property name="buddy">
+         <cstring>clientPort_edit</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QSpinBox" name="clientPort_edit">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="toolTip">
+         <string>Choose a different port for each client if you are connecting more than one from the same host.</string>
+        </property>
+        <property name="maximum">
+         <number>65535</number>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item row="0" column="1" rowspan="3">
+    <widget class="QGroupBox" name="groupBox_2">
+     <property name="title">
+      <string>Enable sub-systems</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout_2">
+      <item>
+       <widget class="QCheckBox" name="irc_subSystem_tickBox">
+        <property name="toolTip">
+         <string>Enables CPDLC and coordination with ATC-pie clients (strip exchange, text chat, data link transfers...)</string>
+        </property>
+        <property name="text">
+         <string>Native ATC-pie messaging</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QCheckBox" name="fgcom_subSystem_tickBox">
+        <property name="toolTip">
+         <string>Enables integrated radios and ATIS recording (if unticked, third-party software is assumed responsive to PTT, and RDF monitors the publicised frequency).</string>
+        </property>
+        <property name="text">
+         <string>FGCom-mumble radio</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QCheckBox" name="phone_subSystem_tickBox">
+        <property name="toolTip">
+         <string>Enables direct phone lines with other connected ATC-pie clients (requires ATC-pie messaging)</string>
+        </property>
+        <property name="text">
+         <string>ATC phone lines</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QCheckBox" name="orsx_subSystem_tickBox">
+        <property name="toolTip">
+         <string>Enables strip exchange with OpenRadar clients, and provides a (limited) fallback for ATC-pie exchanges when either client has native messaging disabled</string>
+        </property>
+        <property name="text">
+         <string>OpenRadar compatibility</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item row="2" column="0">
+    <widget class="QPushButton" name="voiceSettings_button">
+     <property name="text">
+      <string>Radio/phone settings...</string>
+     </property>
+    </widget>
+   </item>
+   <item row="3" column="0" colspan="2">
+    <widget class="QDialogButtonBox" name="buttonBox">
+     <property name="standardButtons">
+      <set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <tabstops>
+  <tabstop>callsign_edit</tabstop>
+  <tabstop>clientPort_edit</tabstop>
+  <tabstop>fgSettings_button</tabstop>
+  <tabstop>voiceSettings_button</tabstop>
+  <tabstop>irc_subSystem_tickBox</tabstop>
+  <tabstop>fgcom_subSystem_tickBox</tabstop>
+  <tabstop>phone_subSystem_tickBox</tabstop>
+  <tabstop>orsx_subSystem_tickBox</tabstop>
+ </tabstops>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>buttonBox</sender>
+   <signal>rejected()</signal>
+   <receiver>startFgSessionDialog</receiver>
+   <slot>reject()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>450</x>
+     <y>205</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>421</x>
+     <y>214</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
+</ui>

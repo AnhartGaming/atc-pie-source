@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>recordTimelineDialog</class>
+ <widget class="QDialog" name="recordTimelineDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>384</width>
+    <height>256</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Record session timeline</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QGroupBox" name="groupBox_2">
+     <property name="title">
+      <string>Recorded data</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout_3">
+      <item>
+       <widget class="QCheckBox" name="recordTraffic_tickBox">
+        <property name="toolTip">
+         <string>Based on radar blips according to settings, even if not using radar in session</string>
+        </property>
+        <property name="text">
+         <string>ACFT traffic</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QCheckBox" name="recordComms_tickBox">
+        <property name="toolTip">
+         <string>Text radio and ATIS, RDF signals, CPDLC, ATC messaging and phone lines...</string>
+        </property>
+        <property name="text">
+         <string>Communications</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QCheckBox" name="recordWeather_tickBox">
+        <property name="toolTip">
+         <string>Based on monitored weather stations</string>
+        </property>
+        <property name="text">
+         <string>Weather updates</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QCheckBox" name="recordOther_tickBox">
+        <property name="toolTip">
+         <string>E.g. strip handovers</string>
+        </property>
+        <property name="text">
+         <string>Other</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <spacer name="verticalSpacer">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>40</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout">
+     <item>
+      <widget class="QLabel" name="label">
+       <property name="text">
+        <string>Output file:</string>
+       </property>
+       <property name="buddy">
+        <cstring>dataFile_edit</cstring>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLineEdit" name="dataFile_edit">
+       <property name="toolTip">
+        <string>If file exists, data will be appended</string>
+       </property>
+       <property name="clearButtonEnabled">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="browse_button">
+       <property name="toolTip">
+        <string>Browse</string>
+       </property>
+       <property name="text">
+        <string>...</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QDialogButtonBox" name="buttonBox">
+     <property name="standardButtons">
+      <set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <tabstops>
+  <tabstop>recordTraffic_tickBox</tabstop>
+  <tabstop>recordComms_tickBox</tabstop>
+  <tabstop>recordWeather_tickBox</tabstop>
+  <tabstop>recordOther_tickBox</tabstop>
+  <tabstop>dataFile_edit</tabstop>
+  <tabstop>browse_button</tabstop>
+ </tabstops>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>buttonBox</sender>
+   <signal>rejected()</signal>
+   <receiver>recordTimelineDialog</receiver>
+   <slot>reject()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>237</x>
+     <y>209</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>229</x>
+     <y>393</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
+</ui>

@@ -1,0 +1,854 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>stripDetailsDialog</class>
+ <widget class="QDialog" name="stripDetailsDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>743</width>
+    <height>462</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Strip details</string>
+  </property>
+  <layout class="QGridLayout" name="gridLayout_3">
+   <item row="5" column="1">
+    <widget class="QDialogButtonBox" name="buttonBox">
+     <property name="standardButtons">
+      <set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set>
+     </property>
+    </widget>
+   </item>
+   <item row="1" column="1">
+    <widget class="QGroupBox" name="assignSquawkCode">
+     <property name="title">
+      <string>Transponder code</string>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <property name="checked">
+      <bool>false</bool>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout_3">
+      <item>
+       <widget class="XpdrCodeSelectorWidget" name="xpdrCode_select" native="true">
+        <property name="focusPolicy">
+         <enum>Qt::StrongFocus</enum>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item row="5" column="0">
+    <layout class="QHBoxLayout" name="horizontalLayout_3">
+     <item>
+      <widget class="QWidget" name="linkFpl_widget" native="true">
+       <layout class="QHBoxLayout" name="horizontalLayout_4">
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="label_4">
+          <property name="text">
+           <string>Link FPL:</string>
+          </property>
+          <property name="buddy">
+           <cstring>linkFpl_select</cstring>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QComboBox" name="linkFpl_select"/>
+        </item>
+        <item>
+         <widget class="QLabel" name="linkFpl_matching_info">
+          <property name="toolTip">
+           <string>Unlinked flight plans matching callsign filter today</string>
+          </property>
+          <property name="text">
+           <string>(##)</string>
+          </property>
+          <property name="buddy">
+           <cstring>linkFpl_select</cstring>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QWidget" name="linkedFpl_widget" native="true">
+       <layout class="QHBoxLayout" name="horizontalLayout_6">
+        <item>
+         <widget class="QLabel" name="label_7">
+          <property name="text">
+           <string>Linked FPL status:</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="linkedFplStatus_info">
+          <property name="text">
+           <string>###</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacer_2">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+    </layout>
+   </item>
+   <item row="0" column="0" rowspan="4">
+    <widget class="QGroupBox" name="stripInfo_box">
+     <property name="enabled">
+      <bool>true</bool>
+     </property>
+     <property name="title">
+      <string>Strip details</string>
+     </property>
+     <layout class="QGridLayout" name="gridLayout">
+      <item row="0" column="0">
+       <widget class="QLabel" name="label_5">
+        <property name="enabled">
+         <bool>true</bool>
+        </property>
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="text">
+         <string>Callsign:</string>
+        </property>
+        <property name="buddy">
+         <cstring>callsign_edit</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <layout class="QHBoxLayout" name="horizontalLayout_2">
+        <item>
+         <widget class="QLineEdit" name="callsign_edit">
+          <property name="clearButtonEnabled">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="duplicateCallsign_label">
+          <property name="text">
+           <string>!!dup</string>
+          </property>
+          <property name="buddy">
+           <cstring>callsign_edit</cstring>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item row="0" column="3">
+       <widget class="QLabel" name="label_9">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="text">
+         <string>Rules:</string>
+        </property>
+        <property name="buddy">
+         <cstring>flightRules_select</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="4">
+       <widget class="QComboBox" name="flightRules_select">
+        <item>
+         <property name="text">
+          <string/>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>IFR</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>VFR</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="label_2">
+        <property name="enabled">
+         <bool>true</bool>
+        </property>
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="text">
+         <string>ACFT type:</string>
+        </property>
+        <property name="buddy">
+         <cstring>aircraftType_edit</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <layout class="QHBoxLayout" name="horizontalLayout_5">
+        <item>
+         <widget class="QToolButton" name="autoFillAcftType_button">
+          <property name="focusPolicy">
+           <enum>Qt::ClickFocus</enum>
+          </property>
+          <property name="toolTip">
+           <string>Fill ACFT type with callsign change if known</string>
+          </property>
+          <property name="text">
+           <string>&gt;&gt;</string>
+          </property>
+          <property name="checkable">
+           <bool>true</bool>
+          </property>
+          <property name="checked">
+           <bool>true</bool>
+          </property>
+          <property name="arrowType">
+           <enum>Qt::RightArrow</enum>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="AircraftTypeCombo" name="aircraftType_edit"/>
+        </item>
+       </layout>
+      </item>
+      <item row="1" column="2">
+       <widget class="QToolButton" name="autoFillWTC_button">
+        <property name="focusPolicy">
+         <enum>Qt::ClickFocus</enum>
+        </property>
+        <property name="toolTip">
+         <string>Fill/clear WTC with type change</string>
+        </property>
+        <property name="text">
+         <string>&gt;&gt;</string>
+        </property>
+        <property name="checkable">
+         <bool>true</bool>
+        </property>
+        <property name="checked">
+         <bool>true</bool>
+        </property>
+        <property name="arrowType">
+         <enum>Qt::RightArrow</enum>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="3">
+       <widget class="QLabel" name="label_10">
+        <property name="text">
+         <string>WTC:</string>
+        </property>
+        <property name="buddy">
+         <cstring>wakeTurbCat_select</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="4">
+       <widget class="QComboBox" name="wakeTurbCat_select">
+        <item>
+         <property name="text">
+          <string/>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>L</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>M</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>H</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>J</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="label">
+        <property name="text">
+         <string>Origin:</string>
+        </property>
+        <property name="buddy">
+         <cstring>depAirportPicker_widget</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="AirportPicker" name="depAirportPicker_widget" native="true">
+        <property name="focusPolicy">
+         <enum>Qt::StrongFocus</enum>
+        </property>
+       </widget>
+      </item>
+      <item row="3" column="0">
+       <widget class="QLabel" name="label_3">
+        <property name="text">
+         <string>Destination:</string>
+        </property>
+        <property name="buddy">
+         <cstring>arrAirportPicker_widget</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="3" column="1">
+       <widget class="AirportPicker" name="arrAirportPicker_widget" native="true">
+        <property name="focusPolicy">
+         <enum>Qt::StrongFocus</enum>
+        </property>
+       </widget>
+      </item>
+      <item row="4" column="0">
+       <widget class="QLabel" name="label_14">
+        <property name="text">
+         <string>Route:</string>
+        </property>
+        <property name="buddy">
+         <cstring>route_edit</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="4" column="1" colspan="4">
+       <widget class="RouteEditWidget" name="route_edit" native="true">
+        <property name="focusPolicy">
+         <enum>Qt::StrongFocus</enum>
+        </property>
+       </widget>
+      </item>
+      <item row="5" column="0">
+       <widget class="QCheckBox" name="cruiseAlt_enable">
+        <property name="text">
+         <string>Cruise:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="5" column="1">
+       <widget class="AltFlEditWidget" name="cruiseAlt_edit" native="true">
+        <property name="enabled">
+         <bool>false</bool>
+        </property>
+        <property name="focusPolicy">
+         <enum>Qt::WheelFocus</enum>
+        </property>
+       </widget>
+      </item>
+      <item row="5" column="3">
+       <widget class="QCheckBox" name="TAS_enable">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="text">
+         <string>TAS:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="5" column="4">
+       <widget class="SpeedEditWidget" name="TAS_edit">
+        <property name="enabled">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+      <item row="6" column="0" colspan="5">
+       <widget class="Line" name="line_3">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+       </widget>
+      </item>
+      <item row="7" column="0">
+       <widget class="QLabel" name="label_8">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="text">
+         <string>Comments:</string>
+        </property>
+        <property name="buddy">
+         <cstring>comments_edit</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="7" column="1" colspan="4">
+       <widget class="QPlainTextEdit" name="comments_edit">
+        <property name="tabChangesFocus">
+         <bool>true</bool>
+        </property>
+        <property name="plainText">
+         <string/>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="3" colspan="2">
+       <widget class="QLabel" name="depAirportName_info">
+        <property name="font">
+         <font>
+          <italic>true</italic>
+         </font>
+        </property>
+        <property name="text">
+         <string>##</string>
+        </property>
+       </widget>
+      </item>
+      <item row="3" column="3" colspan="2">
+       <widget class="QLabel" name="arrAirportName_info">
+        <property name="font">
+         <font>
+          <italic>true</italic>
+         </font>
+        </property>
+        <property name="text">
+         <string>##</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+     <zorder>label_5</zorder>
+     <zorder>label_2</zorder>
+     <zorder>label_8</zorder>
+     <zorder>comments_edit</zorder>
+     <zorder>line_3</zorder>
+     <zorder>label</zorder>
+     <zorder>label_3</zorder>
+     <zorder>depAirportName_info</zorder>
+     <zorder>arrAirportName_info</zorder>
+     <zorder>depAirportPicker_widget</zorder>
+     <zorder>label_14</zorder>
+     <zorder>arrAirportPicker_widget</zorder>
+     <zorder>route_edit</zorder>
+     <zorder>label_9</zorder>
+     <zorder>flightRules_select</zorder>
+     <zorder>label_10</zorder>
+     <zorder>wakeTurbCat_select</zorder>
+     <zorder>cruiseAlt_enable</zorder>
+     <zorder>cruiseAlt_edit</zorder>
+     <zorder>autoFillWTC_button</zorder>
+     <zorder>TAS_enable</zorder>
+     <zorder>TAS_edit</zorder>
+    </widget>
+   </item>
+   <item row="0" column="1">
+    <widget class="QGroupBox" name="rack_groupBox">
+     <property name="title">
+      <string>Rack</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout_4">
+      <item>
+       <widget class="QComboBox" name="rack_select"/>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item row="4" column="0" colspan="2">
+    <widget class="Line" name="line">
+     <property name="orientation">
+      <enum>Qt::Horizontal</enum>
+     </property>
+    </widget>
+   </item>
+   <item row="2" column="1">
+    <widget class="QGroupBox" name="assignments_box">
+     <property name="title">
+      <string>Vectors</string>
+     </property>
+     <layout class="QGridLayout" name="gridLayout_2">
+      <item row="0" column="0">
+       <widget class="QCheckBox" name="assignHeading">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="text">
+         <string>Heading:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="SpeedEditWidget" name="assignedSpeed_edit">
+        <property name="enabled">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QCheckBox" name="assignSpeed">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="text">
+         <string>Speed:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="HeadingEditWidget" name="assignedHeading_edit">
+        <property name="enabled">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="2">
+       <widget class="QToolButton" name="assignCruiseAlt_button">
+        <property name="enabled">
+         <bool>false</bool>
+        </property>
+        <property name="toolTip">
+         <string>Assign cruise altitude/FL</string>
+        </property>
+        <property name="text">
+         <string>⤒</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="AltFlEditWidget" name="assignedAltitude_edit" native="true">
+        <property name="enabled">
+         <bool>false</bool>
+        </property>
+        <property name="focusPolicy">
+         <enum>Qt::WheelFocus</enum>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QCheckBox" name="assignAltitude">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="text">
+         <string>Alt./FL:</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item row="3" column="1">
+    <spacer name="verticalSpacer">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>40</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>AircraftTypeCombo</class>
+   <extends>QComboBox</extends>
+   <header>gui.widgets.basicWidgets</header>
+  </customwidget>
+  <customwidget>
+   <class>SpeedEditWidget</class>
+   <extends>QSpinBox</extends>
+   <header>gui.widgets.basicWidgets</header>
+  </customwidget>
+  <customwidget>
+   <class>AltFlEditWidget</class>
+   <extends>QWidget</extends>
+   <header>gui.widgets.basicWidgets</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>XpdrCodeSelectorWidget</class>
+   <extends>QWidget</extends>
+   <header>gui.widgets.miscWidgets</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>AirportPicker</class>
+   <extends>QWidget</extends>
+   <header>gui.widgets.adWidgets</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>RouteEditWidget</class>
+   <extends>QWidget</extends>
+   <header>gui.widgets.routeWidgets</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>HeadingEditWidget</class>
+   <extends>QSpinBox</extends>
+   <header>gui.widgets.basicWidgets</header>
+  </customwidget>
+ </customwidgets>
+ <tabstops>
+  <tabstop>callsign_edit</tabstop>
+  <tabstop>aircraftType_edit</tabstop>
+  <tabstop>depAirportPicker_widget</tabstop>
+  <tabstop>arrAirportPicker_widget</tabstop>
+  <tabstop>route_edit</tabstop>
+  <tabstop>cruiseAlt_enable</tabstop>
+  <tabstop>cruiseAlt_edit</tabstop>
+  <tabstop>flightRules_select</tabstop>
+  <tabstop>wakeTurbCat_select</tabstop>
+  <tabstop>TAS_enable</tabstop>
+  <tabstop>TAS_edit</tabstop>
+  <tabstop>comments_edit</tabstop>
+  <tabstop>rack_select</tabstop>
+  <tabstop>assignSquawkCode</tabstop>
+  <tabstop>xpdrCode_select</tabstop>
+  <tabstop>assignHeading</tabstop>
+  <tabstop>assignedHeading_edit</tabstop>
+  <tabstop>assignAltitude</tabstop>
+  <tabstop>assignedAltitude_edit</tabstop>
+  <tabstop>assignCruiseAlt_button</tabstop>
+  <tabstop>assignSpeed</tabstop>
+  <tabstop>assignedSpeed_edit</tabstop>
+  <tabstop>linkFpl_select</tabstop>
+ </tabstops>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>assignHeading</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>assignedHeading_edit</receiver>
+   <slot>setEnabled(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>600</x>
+     <y>199</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>705</x>
+     <y>201</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>assignSpeed</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>assignedSpeed_edit</receiver>
+   <slot>setEnabled(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>655</x>
+     <y>267</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>705</x>
+     <y>269</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>TAS_enable</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>TAS_edit</receiver>
+   <slot>setEnabled(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>469</x>
+     <y>196</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>519</x>
+     <y>198</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>TAS_enable</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>TAS_edit</receiver>
+   <slot>setFocus()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>469</x>
+     <y>196</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>519</x>
+     <y>198</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>assignHeading</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>assignedHeading_edit</receiver>
+   <slot>setFocus()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>600</x>
+     <y>199</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>705</x>
+     <y>201</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>assignSpeed</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>assignedSpeed_edit</receiver>
+   <slot>setFocus()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>655</x>
+     <y>267</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>705</x>
+     <y>269</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>assignSquawkCode</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>xpdrCode_select</receiver>
+   <slot>setFocus()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>604</x>
+     <y>122</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>687</x>
+     <y>125</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>assignAltitude</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>assignedAltitude_edit</receiver>
+   <slot>setEnabled(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>655</x>
+     <y>233</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>705</x>
+     <y>237</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>assignAltitude</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>assignedAltitude_edit</receiver>
+   <slot>setFocus()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>600</x>
+     <y>231</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>705</x>
+     <y>237</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>cruiseAlt_enable</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>cruiseAlt_edit</receiver>
+   <slot>setEnabled(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>109</x>
+     <y>196</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>133</x>
+     <y>176</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>cruiseAlt_enable</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>cruiseAlt_edit</receiver>
+   <slot>setFocus()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>88</x>
+     <y>187</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>331</x>
+     <y>199</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
+</ui>

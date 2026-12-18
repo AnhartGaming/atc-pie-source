@@ -1,0 +1,1033 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>teachingConsole</class>
+ <widget class="QWidget" name="teachingConsole">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>833</width>
+    <height>535</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Teaching console</string>
+  </property>
+  <layout class="QGridLayout" name="gridLayout_4">
+   <property name="spacing">
+    <number>20</number>
+   </property>
+   <item row="0" column="0">
+    <widget class="QGroupBox" name="selectedAircraft_box">
+     <property name="title">
+      <string>Selected ACFT</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout_2">
+      <property name="spacing">
+       <number>15</number>
+      </property>
+      <item>
+       <layout class="QHBoxLayout" name="horizontalLayout_2">
+        <item>
+         <widget class="QLabel" name="acftCallsign_info">
+          <property name="font">
+           <font>
+            <pointsize>14</pointsize>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="text">
+           <string>###</string>
+          </property>
+          <property name="buddy">
+           <cstring>spawn_button</cstring>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="horizontalSpacer_4">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>40</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QToolButton" name="spawn_button">
+          <property name="font">
+           <font>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="text">
+           <string>Spawn</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="freezeACFT_button">
+          <property name="text">
+           <string>Freeze</string>
+          </property>
+          <property name="checkable">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="kill_button">
+          <property name="text">
+           <string>Kill</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="groupBox_2">
+        <property name="title">
+         <string>XPDR</string>
+        </property>
+        <layout class="QFormLayout" name="formLayout_2">
+         <item row="0" column="0">
+          <widget class="QLabel" name="label">
+           <property name="text">
+            <string>Mode:</string>
+           </property>
+           <property name="buddy">
+            <cstring>xpdrMode_select</cstring>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <layout class="QHBoxLayout" name="horizontalLayout">
+           <item>
+            <widget class="QComboBox" name="xpdrMode_select">
+             <item>
+              <property name="text">
+               <string>Off</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>A</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>C</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>C + S</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+           <item>
+            <spacer name="horizontalSpacer_5">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeType">
+              <enum>QSizePolicy::Fixed</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>10</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QCheckBox" name="squat_tickBox">
+             <property name="toolTip">
+              <string>Sets GND bit automatically (mode S only)</string>
+             </property>
+             <property name="text">
+              <string>Squats on ground</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="label_2">
+           <property name="text">
+            <string>Code:</string>
+           </property>
+           <property name="buddy">
+            <cstring>xpdrCode_select</cstring>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="QLabel" name="label_3">
+           <property name="text">
+            <string>Options:</string>
+           </property>
+           <property name="buddy">
+            <cstring>xpdrIdent_tickBox</cstring>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <layout class="QHBoxLayout" name="horizontalLayout_4">
+           <item>
+            <widget class="QCheckBox" name="xpdrIdent_tickBox">
+             <property name="text">
+              <string>Ident</string>
+             </property>
+             <property name="checkable">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QToolButton" name="squawkVFR_button">
+             <property name="toolTip">
+              <string>Reset to uncontrolled VFR code</string>
+             </property>
+             <property name="text">
+              <string>Set VFR</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QToolButton" name="pushSQtoStrip_button">
+             <property name="toolTip">
+              <string>Write code as assignment on strip</string>
+             </property>
+             <property name="text">
+              <string>Code to strip</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item row="1" column="1">
+          <widget class="XpdrCodeSelectorWidget" name="xpdrCode_select" native="true">
+           <property name="focusPolicy">
+            <enum>Qt::StrongFocus</enum>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="groupBox_5">
+        <property name="title">
+         <string>CPDLC</string>
+        </property>
+        <layout class="QFormLayout" name="formLayout_3">
+         <item row="0" column="0">
+          <widget class="QLabel" name="label_6">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="text">
+            <string>Data link status:</string>
+           </property>
+           <property name="buddy">
+            <cstring>showDataLinkWindow_button</cstring>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <layout class="QHBoxLayout" name="horizontalLayout_14">
+           <item>
+            <widget class="QLabel" name="cpdlcStatus_info">
+             <property name="text">
+              <string>###</string>
+             </property>
+             <property name="buddy">
+              <cstring>showDataLinkWindow_button</cstring>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QToolButton" name="showDataLinkWindow_button">
+             <property name="toolTip">
+              <string>Open current/last CPDLC dialogue window for aircraft</string>
+             </property>
+             <property name="text">
+              <string>Open</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="label_8">
+           <property name="text">
+            <string>Connect to student:</string>
+           </property>
+           <property name="buddy">
+            <cstring>cpdlcLogOn_button</cstring>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <layout class="QHBoxLayout" name="horizontalLayout_8">
+           <item>
+            <widget class="QToolButton" name="cpdlcLogOn_button">
+             <property name="text">
+              <string>ACFT log-on</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QToolButton" name="cpdlcTransfer_button">
+             <property name="toolTip">
+              <string>Simulate or abort a data authority transfer to the student</string>
+             </property>
+             <property name="text">
+              <string>ATC transfer...</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="horizontalSpacer">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>40</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="onTouchDown_groupBox">
+        <property name="title">
+         <string>On touch-down</string>
+        </property>
+        <layout class="QHBoxLayout" name="horizontalLayout_9">
+         <item>
+          <widget class="QRadioButton" name="onTouchDown_land_radioButton">
+           <property name="text">
+            <string>Land and vacate</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QRadioButton" name="onTouchDown_touchAndGo_radioButton">
+           <property name="text">
+            <string>Touch and go</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QRadioButton" name="onTouchDown_skidOffRwy_radioButton">
+           <property name="toolTip">
+            <string>Skid and crash off the runway</string>
+           </property>
+           <property name="text">
+            <string>RWY excursion</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+     <zorder>onTouchDown_groupBox</zorder>
+     <zorder>groupBox_2</zorder>
+     <zorder>groupBox_5</zorder>
+     <zorder></zorder>
+    </widget>
+   </item>
+   <item row="0" column="1">
+    <widget class="QTabWidget" name="tabWidget">
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
+     <widget class="QWidget" name="tab_2">
+      <attribute name="title">
+       <string>Weather</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_4">
+       <item>
+        <widget class="QGroupBox" name="groupBox_4">
+         <property name="title">
+          <string>Wind</string>
+         </property>
+         <layout class="QGridLayout" name="gridLayout">
+          <item row="0" column="0">
+           <widget class="QRadioButton" name="windCalm_radioButton">
+            <property name="text">
+             <string>Calm</string>
+            </property>
+            <property name="checked">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1" rowspan="3">
+           <widget class="QWidget" name="windDirection_widget" native="true">
+            <property name="enabled">
+             <bool>false</bool>
+            </property>
+            <layout class="QGridLayout" name="gridLayout_2">
+             <property name="leftMargin">
+              <number>0</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>0</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <item row="0" column="0" rowspan="2">
+              <widget class="QDial" name="windHdg_dial">
+               <property name="toolTip">
+                <string>Select blowing direction</string>
+               </property>
+               <property name="minimum">
+                <number>0</number>
+               </property>
+               <property name="maximum">
+                <number>72</number>
+               </property>
+               <property name="singleStep">
+                <number>5</number>
+               </property>
+               <property name="value">
+                <number>36</number>
+               </property>
+               <property name="wrapping">
+                <bool>true</bool>
+               </property>
+               <property name="notchesVisible">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <widget class="QCheckBox" name="windHdgRange_enable">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="text">
+                <string>±</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="1">
+              <widget class="QSpinBox" name="windHdgRange_edit">
+               <property name="enabled">
+                <bool>false</bool>
+               </property>
+               <property name="suffix">
+                <string>°</string>
+               </property>
+               <property name="minimum">
+                <number>10</number>
+               </property>
+               <property name="maximum">
+                <number>80</number>
+               </property>
+               <property name="singleStep">
+                <number>5</number>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item row="4" column="0" colspan="2">
+           <widget class="QWidget" name="windGusts_widget" native="true">
+            <property name="enabled">
+             <bool>false</bool>
+            </property>
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <layout class="QHBoxLayout" name="horizontalLayout_5">
+             <property name="leftMargin">
+              <number>0</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>0</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <item>
+              <widget class="QSpinBox" name="windSpeed_edit">
+               <property name="suffix">
+                <string> kt</string>
+               </property>
+               <property name="minimum">
+                <number>1</number>
+               </property>
+               <property name="maximum">
+                <number>50</number>
+               </property>
+               <property name="value">
+                <number>5</number>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QCheckBox" name="windGusts_enable">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="text">
+                <string>gusts</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QSpinBox" name="windGusts_edit">
+               <property name="enabled">
+                <bool>false</bool>
+               </property>
+               <property name="suffix">
+                <string> kt</string>
+               </property>
+               <property name="minimum">
+                <number>10</number>
+               </property>
+               <property name="value">
+                <number>15</number>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QRadioButton" name="windHdg_radioButton">
+            <property name="text">
+             <string>###</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QRadioButton" name="windVRB_radioButton">
+            <property name="text">
+             <string>VRB</string>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="0" colspan="2">
+           <widget class="Line" name="line">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="groupBox">
+         <property name="title">
+          <string>Other</string>
+         </property>
+         <layout class="QFormLayout" name="formLayout">
+          <item row="0" column="0">
+           <widget class="QLabel" name="label_4">
+            <property name="text">
+             <string>Visibility:</string>
+            </property>
+            <property name="buddy">
+             <cstring>visibility_edit</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QSpinBox" name="visibility_edit">
+            <property name="specialValueText">
+             <string>≥ 10 km</string>
+            </property>
+            <property name="suffix">
+             <string> m</string>
+            </property>
+            <property name="maximum">
+             <number>9900</number>
+            </property>
+            <property name="singleStep">
+             <number>500</number>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="label_7">
+            <property name="text">
+             <string>Cloud layer:</string>
+            </property>
+            <property name="buddy">
+             <cstring>cloudLayer_select</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <layout class="QHBoxLayout" name="horizontalLayout_10">
+            <item>
+             <widget class="QComboBox" name="cloudLayer_select">
+              <item>
+               <property name="text">
+                <string>None</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>FEW</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>SCT</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>BKN</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>OVC</string>
+               </property>
+              </item>
+             </widget>
+            </item>
+            <item>
+             <widget class="QSpinBox" name="cloudLayerHeight_edit">
+              <property name="minimum">
+               <number>5</number>
+              </property>
+              <property name="maximum">
+               <number>300</number>
+              </property>
+              <property name="singleStep">
+               <number>5</number>
+              </property>
+              <property name="value">
+               <number>50</number>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="label_5">
+            <property name="text">
+             <string>QNH:</string>
+            </property>
+            <property name="buddy">
+             <cstring>QNH_edit</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QSpinBox" name="QNH_edit">
+            <property name="suffix">
+             <string> hPa</string>
+            </property>
+            <property name="minimum">
+             <number>980</number>
+            </property>
+            <property name="maximum">
+             <number>1039</number>
+            </property>
+            <property name="value">
+             <number>1013</number>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="applyWeather_button">
+         <property name="text">
+          <string>Apply weather</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tab_4">
+      <attribute name="title">
+       <string>ATCs</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_7">
+       <item>
+        <widget class="QTableView" name="ATCs_tableView">
+         <property name="selectionMode">
+          <enum>QAbstractItemView::SingleSelection</enum>
+         </property>
+         <property name="selectionBehavior">
+          <enum>QAbstractItemView::SelectRows</enum>
+         </property>
+         <attribute name="horizontalHeaderStretchLastSection">
+          <bool>true</bool>
+         </attribute>
+         <attribute name="verticalHeaderVisible">
+          <bool>false</bool>
+         </attribute>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_6">
+         <item>
+          <widget class="QToolButton" name="addATC_button">
+           <property name="text">
+            <string>+</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QToolButton" name="removeATC_button">
+           <property name="text">
+            <string>–</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tab_3">
+      <attribute name="title">
+       <string>Situation snapshots</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_5">
+       <item>
+        <widget class="QTableView" name="situationSnapshots_tableView">
+         <property name="selectionMode">
+          <enum>QAbstractItemView::SingleSelection</enum>
+         </property>
+         <property name="selectionBehavior">
+          <enum>QAbstractItemView::SelectRows</enum>
+         </property>
+         <property name="horizontalScrollMode">
+          <enum>QAbstractItemView::ScrollPerPixel</enum>
+         </property>
+         <attribute name="horizontalHeaderStretchLastSection">
+          <bool>true</bool>
+         </attribute>
+         <attribute name="verticalHeaderVisible">
+          <bool>false</bool>
+         </attribute>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_3">
+         <item>
+          <widget class="QToolButton" name="snapshotSituation_button">
+           <property name="toolTip">
+            <string>Snapshot current situation</string>
+           </property>
+           <property name="text">
+            <string>Snapshot current</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QToolButton" name="restoreSituation_button">
+           <property name="toolTip">
+            <string>Recall selected situation</string>
+           </property>
+           <property name="text">
+            <string>Recall selected</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="horizontalSpacer_2">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QToolButton" name="removeSituation_button">
+           <property name="text">
+            <string>–</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+   <item row="1" column="0">
+    <widget class="QGroupBox" name="selectedStrip_box">
+     <property name="title">
+      <string>Selected strip</string>
+     </property>
+     <layout class="QHBoxLayout" name="horizontalLayout_7">
+      <item>
+       <widget class="QToolButton" name="sendStripToStudent_button">
+        <property name="text">
+         <string>Send to student...</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QToolButton" name="unmarkPlus_button">
+        <property name="text">
+         <string>Unmark &quot;+&quot;</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="horizontalSpacer_6">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>40</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item row="1" column="1">
+    <layout class="QGridLayout" name="gridLayout_3">
+     <item row="0" column="0" colspan="2">
+      <widget class="QCheckBox" name="touchDownWithoutClearance_tickBox">
+       <property name="text">
+        <string>All ACFT touch down without clearance</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="0">
+      <widget class="QPushButton" name="pauseSim_button">
+       <property name="text">
+        <string>Pause simulation</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="1">
+      <widget class="QPushButton" name="skipFwd_button">
+       <property name="text">
+        <string>Skip 10 s</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>XpdrCodeSelectorWidget</class>
+   <extends>QWidget</extends>
+   <header>gui.widgets.miscWidgets</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <tabstops>
+  <tabstop>spawn_button</tabstop>
+  <tabstop>freezeACFT_button</tabstop>
+  <tabstop>kill_button</tabstop>
+  <tabstop>xpdrMode_select</tabstop>
+  <tabstop>squat_tickBox</tabstop>
+  <tabstop>xpdrCode_select</tabstop>
+  <tabstop>xpdrIdent_tickBox</tabstop>
+  <tabstop>squawkVFR_button</tabstop>
+  <tabstop>pushSQtoStrip_button</tabstop>
+  <tabstop>showDataLinkWindow_button</tabstop>
+  <tabstop>cpdlcLogOn_button</tabstop>
+  <tabstop>cpdlcTransfer_button</tabstop>
+  <tabstop>onTouchDown_land_radioButton</tabstop>
+  <tabstop>onTouchDown_touchAndGo_radioButton</tabstop>
+  <tabstop>onTouchDown_skidOffRwy_radioButton</tabstop>
+  <tabstop>sendStripToStudent_button</tabstop>
+  <tabstop>unmarkPlus_button</tabstop>
+  <tabstop>tabWidget</tabstop>
+  <tabstop>windCalm_radioButton</tabstop>
+  <tabstop>windHdg_radioButton</tabstop>
+  <tabstop>windVRB_radioButton</tabstop>
+  <tabstop>windHdg_dial</tabstop>
+  <tabstop>windHdgRange_enable</tabstop>
+  <tabstop>windHdgRange_edit</tabstop>
+  <tabstop>windSpeed_edit</tabstop>
+  <tabstop>windGusts_enable</tabstop>
+  <tabstop>windGusts_edit</tabstop>
+  <tabstop>visibility_edit</tabstop>
+  <tabstop>cloudLayer_select</tabstop>
+  <tabstop>cloudLayerHeight_edit</tabstop>
+  <tabstop>QNH_edit</tabstop>
+  <tabstop>applyWeather_button</tabstop>
+  <tabstop>ATCs_tableView</tabstop>
+  <tabstop>addATC_button</tabstop>
+  <tabstop>removeATC_button</tabstop>
+  <tabstop>situationSnapshots_tableView</tabstop>
+  <tabstop>snapshotSituation_button</tabstop>
+  <tabstop>restoreSituation_button</tabstop>
+  <tabstop>removeSituation_button</tabstop>
+  <tabstop>touchDownWithoutClearance_tickBox</tabstop>
+  <tabstop>pauseSim_button</tabstop>
+  <tabstop>skipFwd_button</tabstop>
+ </tabstops>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>windHdg_radioButton</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>windDirection_widget</receiver>
+   <slot>setEnabled(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>540</x>
+     <y>143</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>706</x>
+     <y>170</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>windGusts_enable</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>windGusts_edit</receiver>
+   <slot>setFocus()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>650</x>
+     <y>230</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>706</x>
+     <y>209</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>windHdgRange_enable</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>windHdgRange_edit</receiver>
+   <slot>setEnabled(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>731</x>
+     <y>141</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>706</x>
+     <y>162</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>windHdg_radioButton</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>windHdg_dial</receiver>
+   <slot>setFocus()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>540</x>
+     <y>143</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>646</x>
+     <y>162</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>windHdgRange_enable</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>windHdgRange_edit</receiver>
+   <slot>setFocus()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>731</x>
+     <y>141</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>706</x>
+     <y>162</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>windCalm_radioButton</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>windGusts_widget</receiver>
+   <slot>setDisabled(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>540</x>
+     <y>116</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>605</x>
+     <y>209</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>windGusts_enable</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>windGusts_edit</receiver>
+   <slot>setEnabled(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>650</x>
+     <y>230</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>706</x>
+     <y>209</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
+</ui>

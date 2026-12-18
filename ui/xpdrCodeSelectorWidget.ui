@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>xpdrCodeSelectorWidget</class>
+ <widget class="QWidget" name="xpdrCodeSelectorWidget">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>163</width>
+    <height>24</height>
+   </rect>
+  </property>
+  <layout class="QHBoxLayout" name="horizontalLayout">
+   <property name="spacing">
+    <number>0</number>
+   </property>
+   <property name="margin">
+    <number>0</number>
+   </property>
+   <item>
+    <widget class="XpdrCodeSpinBox" name="xpdrCode_edit"/>
+   </item>
+   <item>
+    <widget class="QComboBox" name="xpdrRange_select">
+     <item>
+      <property name="text">
+       <string>From range...</string>
+      </property>
+     </item>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>XpdrCodeSpinBox</class>
+   <extends>QSpinBox</extends>
+   <header>gui.widgets.basicWidgets</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

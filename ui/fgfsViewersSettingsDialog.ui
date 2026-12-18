@@ -1,0 +1,499 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>fgfsViewersSettingsDialog</class>
+ <widget class="QDialog" name="fgfsViewersSettingsDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>744</width>
+    <height>471</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>FGFS viewers</string>
+  </property>
+  <layout class="QGridLayout" name="gridLayout">
+   <item row="1" column="1">
+    <spacer name="horizontalSpacer_2">
+     <property name="orientation">
+      <enum>Qt::Horizontal</enum>
+     </property>
+     <property name="sizeType">
+      <enum>QSizePolicy::Fixed</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>20</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+   <item row="2" column="0" colspan="3">
+    <widget class="QDialogButtonBox" name="buttonBox">
+     <property name="orientation">
+      <enum>Qt::Horizontal</enum>
+     </property>
+     <property name="standardButtons">
+      <set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set>
+     </property>
+    </widget>
+   </item>
+   <item row="1" column="0">
+    <widget class="QGroupBox" name="towerViewerIpc_box">
+     <property name="title">
+      <string>Tower viewer communication ports</string>
+     </property>
+     <layout class="QFormLayout" name="formLayout_4">
+      <item row="0" column="0">
+       <widget class="QLabel" name="label_16">
+        <property name="text">
+         <string>FGMS destination port (UDP):</string>
+        </property>
+        <property name="buddy">
+         <cstring>towerView_fgmsPort_edit</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QSpinBox" name="towerView_fgmsPort_edit">
+        <property name="maximum">
+         <number>65535</number>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="label_18">
+        <property name="text">
+         <string>Telnet connection port (TCP):</string>
+        </property>
+        <property name="buddy">
+         <cstring>towerView_telnetPort_edit</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QSpinBox" name="towerView_telnetPort_edit">
+        <property name="maximum">
+         <number>65535</number>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item row="0" column="0" colspan="3">
+    <widget class="QGroupBox" name="towerViewerProcess_box">
+     <property name="title">
+      <string>Tower viewer process</string>
+     </property>
+     <layout class="QGridLayout" name="gridLayout_4">
+      <property name="spacing">
+       <number>15</number>
+      </property>
+      <item row="1" column="3">
+       <spacer name="horizontalSpacer_6">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeType">
+         <enum>QSizePolicy::Fixed</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>10</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item row="1" column="4">
+       <widget class="QLabel" name="label_44">
+        <property name="font">
+         <font>
+          <italic>true</italic>
+         </font>
+        </property>
+        <property name="text">
+         <string>Requires a running FGFS on an accessible host</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QWidget" name="internalTowerView_widget" native="true">
+        <property name="enabled">
+         <bool>false</bool>
+        </property>
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <layout class="QFormLayout" name="formLayout_3">
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <item row="0" column="0">
+          <widget class="QLabel" name="label_2">
+           <property name="text">
+            <string>FGFS command:</string>
+           </property>
+           <property name="buddy">
+            <cstring>fgCommand_edit</cstring>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QLineEdit" name="fgCommand_edit"/>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="label_5">
+           <property name="text">
+            <string>FG root directory:</string>
+           </property>
+           <property name="buddy">
+            <cstring>fgRootDir_edit</cstring>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QLineEdit" name="fgRootDir_edit">
+           <property name="placeholderText">
+            <string>FlightGear default</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="QLabel" name="label_26">
+           <property name="text">
+            <string>Aircraft directory:</string>
+           </property>
+           <property name="buddy">
+            <cstring>fgAircraftDir_edit</cstring>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QLineEdit" name="fgAircraftDir_edit">
+           <property name="placeholderText">
+            <string>FlightGear default</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="0">
+          <widget class="QLabel" name="label_4">
+           <property name="text">
+            <string>Scenery directory:</string>
+           </property>
+           <property name="buddy">
+            <cstring>fgSceneryDir_edit</cstring>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="1">
+          <widget class="QLineEdit" name="fgSceneryDir_edit">
+           <property name="placeholderText">
+            <string>FlightGear default</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item row="0" column="0" colspan="2">
+       <widget class="QRadioButton" name="towerView_internal_radioButton">
+        <property name="text">
+         <string>Child process (start internally)</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QLabel" name="label_23">
+        <property name="font">
+         <font>
+          <italic>true</italic>
+         </font>
+        </property>
+        <property name="text">
+         <string>Requires a local FlightGear installation</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <spacer name="horizontalSpacer_4">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeType">
+         <enum>QSizePolicy::Fixed</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>10</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item row="2" column="4">
+       <widget class="QWidget" name="externalTowerView_widget" native="true">
+        <property name="enabled">
+         <bool>false</bool>
+        </property>
+        <layout class="QFormLayout" name="formLayout">
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <item row="0" column="0">
+          <widget class="QLabel" name="label_15">
+           <property name="text">
+            <string>Running host:</string>
+           </property>
+           <property name="buddy">
+            <cstring>externalTowerViewerHost_edit</cstring>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QLineEdit" name="externalTowerViewerHost_edit"/>
+         </item>
+         <item row="1" column="1">
+          <widget class="QToolButton" name="produceExtViewerCmd_button">
+           <property name="toolTip">
+            <string>Show options to start an external viewer using current viewpoint and port settings</string>
+           </property>
+           <property name="text">
+            <string>Show...</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="label_19">
+           <property name="text">
+            <string>FG options hint:</string>
+           </property>
+           <property name="buddy">
+            <cstring>produceExtViewerCmd_button</cstring>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item row="0" column="3" colspan="2">
+       <widget class="QRadioButton" name="towerView_external_radioButton">
+        <property name="text">
+         <string>External viewer (connect to running instance)</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="2" rowspan="3">
+       <widget class="Line" name="line">
+        <property name="orientation">
+         <enum>Qt::Vertical</enum>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item row="1" column="2">
+    <widget class="QGroupBox" name="additionalViewers_box">
+     <property name="title">
+      <string>Additional viewers to activate</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout">
+      <item>
+       <widget class="QListView" name="viewers_list">
+        <property name="selectionMode">
+         <enum>QAbstractItemView::NoSelection</enum>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="horizontalLayout">
+        <item>
+         <widget class="QLabel" name="label">
+          <property name="text">
+           <string>Select:</string>
+          </property>
+          <property name="buddy">
+           <cstring>selectAll_button</cstring>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="selectAll_button">
+          <property name="text">
+           <string>all</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="selectNone_button">
+          <property name="text">
+           <string>none</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="horizontalSpacer">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>40</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QToolButton" name="addViewer_button">
+          <property name="toolTip">
+           <string>Register new viewer</string>
+          </property>
+          <property name="text">
+           <string>+</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="removeViewer_button">
+          <property name="toolTip">
+           <string>Unregister selected viewers</string>
+          </property>
+          <property name="text">
+           <string>–</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <tabstops>
+  <tabstop>towerView_internal_radioButton</tabstop>
+  <tabstop>fgCommand_edit</tabstop>
+  <tabstop>fgRootDir_edit</tabstop>
+  <tabstop>fgAircraftDir_edit</tabstop>
+  <tabstop>fgSceneryDir_edit</tabstop>
+  <tabstop>towerView_external_radioButton</tabstop>
+  <tabstop>externalTowerViewerHost_edit</tabstop>
+  <tabstop>produceExtViewerCmd_button</tabstop>
+  <tabstop>towerView_fgmsPort_edit</tabstop>
+  <tabstop>towerView_telnetPort_edit</tabstop>
+  <tabstop>viewers_list</tabstop>
+  <tabstop>selectAll_button</tabstop>
+  <tabstop>selectNone_button</tabstop>
+  <tabstop>addViewer_button</tabstop>
+  <tabstop>removeViewer_button</tabstop>
+ </tabstops>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>buttonBox</sender>
+   <signal>rejected()</signal>
+   <receiver>fgfsViewersSettingsDialog</receiver>
+   <slot>reject()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>519</x>
+     <y>467</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>304</x>
+     <y>392</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>towerView_external_radioButton</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>externalTowerView_widget</receiver>
+   <slot>setEnabled(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>700</x>
+     <y>63</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>700</x>
+     <y>231</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>towerView_external_radioButton</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>externalTowerViewerHost_edit</receiver>
+   <slot>setFocus()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>700</x>
+     <y>63</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>700</x>
+     <y>138</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>towerView_internal_radioButton</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>fgCommand_edit</receiver>
+   <slot>setFocus()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>245</x>
+     <y>63</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>338</x>
+     <y>138</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>towerView_internal_radioButton</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>internalTowerView_widget</receiver>
+   <slot>setEnabled(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>71</x>
+     <y>63</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>98</x>
+     <y>222</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
+</ui>

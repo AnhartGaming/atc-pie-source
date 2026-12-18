@@ -1,0 +1,1044 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>locationSettingsDialog</class>
+ <widget class="QDialog" name="locationSettingsDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>790</width>
+    <height>499</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Location settings</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QTabWidget" name="settings_tabs">
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
+     <widget class="QWidget" name="equipment_tab">
+      <attribute name="title">
+       <string>Equipment</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_2">
+       <item>
+        <widget class="QGroupBox" name="groupBox">
+         <property name="title">
+          <string>Communications</string>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_7">
+          <item>
+           <widget class="QCheckBox" name="radioDirectionFinding_tickBox">
+            <property name="text">
+             <string>Radio direction finding (RDF)</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QCheckBox" name="cpdlc_tickBox">
+            <property name="text">
+             <string>Controller–pilot data link (CPDLC)</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="groupBox_12">
+         <property name="title">
+          <string>Radar</string>
+         </property>
+         <layout class="QFormLayout" name="formLayout_11">
+          <property name="fieldGrowthPolicy">
+           <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+          </property>
+          <item row="0" column="0">
+           <widget class="QLabel" name="label_24">
+            <property name="text">
+             <string>SSR capability:</string>
+            </property>
+            <property name="buddy">
+             <cstring>capability_noSSR_radioButton</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <layout class="QHBoxLayout" name="horizontalLayout_4">
+            <item>
+             <widget class="QRadioButton" name="capability_noSSR_radioButton">
+              <property name="text">
+               <string>none</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QRadioButton" name="capability_modeA_radioButton">
+              <property name="text">
+               <string>mode A</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QRadioButton" name="capability_modeC_radioButton">
+              <property name="text">
+               <string>mode C</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QRadioButton" name="capability_modeS_radioButton">
+              <property name="text">
+               <string>mode S</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="label_26">
+            <property name="text">
+             <string>Horizontal range:</string>
+            </property>
+            <property name="buddy">
+             <cstring>radarHorizontalRange_edit</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QSpinBox" name="radarHorizontalRange_edit">
+            <property name="accelerated">
+             <bool>true</bool>
+            </property>
+            <property name="suffix">
+             <string> NM</string>
+            </property>
+            <property name="minimum">
+             <number>20</number>
+            </property>
+            <property name="maximum">
+             <number>1000</number>
+            </property>
+            <property name="value">
+             <number>100</number>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="label_25">
+            <property name="text">
+             <string>Floor altitude:</string>
+            </property>
+            <property name="buddy">
+             <cstring>radarFloor_edit</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QSpinBox" name="radarFloor_edit">
+            <property name="toolTip">
+             <string>Minimum altitude for transponder signal pick-up (real measurement, not pressure-dependant)</string>
+            </property>
+            <property name="specialValueText">
+             <string>SFC</string>
+            </property>
+            <property name="suffix">
+             <string> ft AMSL</string>
+            </property>
+            <property name="maximum">
+             <number>5000</number>
+            </property>
+            <property name="singleStep">
+             <number>100</number>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="0">
+           <widget class="QLabel" name="label_27">
+            <property name="text">
+             <string>Sweep interval:</string>
+            </property>
+            <property name="buddy">
+             <cstring>radarUpdateInterval_edit</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="1">
+           <widget class="QSpinBox" name="radarUpdateInterval_edit">
+            <property name="enabled">
+             <bool>true</bool>
+            </property>
+            <property name="toolTip">
+             <string>Radar rotation (scan) period</string>
+            </property>
+            <property name="suffix">
+             <string> s</string>
+            </property>
+            <property name="minimum">
+             <number>1</number>
+            </property>
+            <property name="maximum">
+             <number>60</number>
+            </property>
+            <property name="value">
+             <number>2</number>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="stripPrinter_groupBox">
+         <property name="title">
+          <string>Strip printer</string>
+         </property>
+         <layout class="QFormLayout" name="formLayout_3">
+          <item row="0" column="0">
+           <widget class="QLabel" name="label_14">
+            <property name="text">
+             <string>Auto-print strips:</string>
+            </property>
+            <property name="buddy">
+             <cstring>stripAutoPrint_DEP_tickBox</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <layout class="QHBoxLayout" name="horizontalLayout_2">
+            <item>
+             <widget class="QCheckBox" name="stripAutoPrint_DEP_tickBox">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+              <property name="text">
+               <string>departures from location</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QCheckBox" name="stripAutoPrint_ARR_tickBox">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+              <property name="text">
+               <string>due arrivals with FPL open</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_3">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeType">
+               <enum>QSizePolicy::Fixed</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QCheckBox" name="stripAutoPrint_ifrOnly_tickBox">
+              <property name="text">
+               <string>IFR only</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="label_40">
+            <property name="text">
+             <string>Lead time:</string>
+            </property>
+            <property name="buddy">
+             <cstring>stripAutoPrint_leadTime_edit</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QSpinBox" name="stripAutoPrint_leadTime_edit">
+            <property name="suffix">
+             <string> min</string>
+            </property>
+            <property name="maximum">
+             <number>60</number>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="surfaces_tab">
+      <attribute name="title">
+       <string>LDG/TKOF surfaces</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_6">
+       <item>
+        <widget class="QTabWidget" name="depLdgSurfaces_tabs">
+         <property name="tabPosition">
+          <enum>QTabWidget::South</enum>
+         </property>
+         <property name="tabShape">
+          <enum>QTabWidget::Triangular</enum>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="rules_tab">
+      <attribute name="title">
+       <string>Environment &amp;&amp; rules</string>
+      </attribute>
+      <layout class="QGridLayout" name="gridLayout_4">
+       <item row="0" column="0">
+        <widget class="QGroupBox" name="groupBox_2">
+         <property name="title">
+          <string>General</string>
+         </property>
+         <layout class="QFormLayout" name="formLayout_2">
+          <property name="fieldGrowthPolicy">
+           <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+          </property>
+          <item row="0" column="0">
+           <widget class="QLabel" name="label_38">
+            <property name="text">
+             <string>Primary METAR station:</string>
+            </property>
+            <property name="buddy">
+             <cstring>primaryMetarStation_edit</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QLineEdit" name="primaryMetarStation_edit"/>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="label_15">
+            <property name="text">
+             <string>Radio callsign:</string>
+            </property>
+            <property name="buddy">
+             <cstring>radioName_edit</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QLineEdit" name="radioName_edit">
+            <property name="toolTip">
+             <string>Defines the &quot;current ATC unit&quot; sent after accepted CPDLC transfers, text alias &quot;$me&quot;, and is called by solo session pilots on initial contact.</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="label_16">
+            <property name="text">
+             <string>Transition altitude:</string>
+            </property>
+            <property name="buddy">
+             <cstring>transitionAltitude_edit</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QSpinBox" name="transitionAltitude_edit">
+            <property name="suffix">
+             <string> ft</string>
+            </property>
+            <property name="minimum">
+             <number>1000</number>
+            </property>
+            <property name="maximum">
+             <number>20000</number>
+            </property>
+            <property name="singleStep">
+             <number>1000</number>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="0">
+           <widget class="QLabel" name="label_13">
+            <property name="text">
+             <string>Default VFR code:</string>
+            </property>
+            <property name="buddy">
+             <cstring>uncontrolledVFRcode_edit</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="1">
+           <widget class="XpdrCodeSpinBox" name="uncontrolledVFRcode_edit"/>
+          </item>
+          <item row="4" column="0">
+           <widget class="QLabel" name="label_43">
+            <property name="text">
+             <string>Magnetic declination:</string>
+            </property>
+            <property name="buddy">
+             <cstring>magneticDeclination_edit</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="1">
+           <widget class="QDoubleSpinBox" name="magneticDeclination_edit">
+            <property name="suffix">
+             <string>°</string>
+            </property>
+            <property name="decimals">
+             <number>1</number>
+            </property>
+            <property name="minimum">
+             <double>-99.900000000000006</double>
+            </property>
+            <property name="maximum">
+             <double>99.900000000000006</double>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <spacer name="horizontalSpacer_2">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::Fixed</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item row="1" column="0">
+        <widget class="QGroupBox" name="groupBox_11">
+         <property name="title">
+          <string>Aircraft separation</string>
+         </property>
+         <layout class="QFormLayout" name="formLayout_13">
+          <property name="fieldGrowthPolicy">
+           <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+          </property>
+          <item row="0" column="0">
+           <widget class="QLabel" name="label_21">
+            <property name="text">
+             <string>Horizontal:</string>
+            </property>
+            <property name="buddy">
+             <cstring>horizontalSeparation_edit</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QDoubleSpinBox" name="horizontalSeparation_edit">
+            <property name="suffix">
+             <string> NM</string>
+            </property>
+            <property name="decimals">
+             <number>1</number>
+            </property>
+            <property name="minimum">
+             <double>1.000000000000000</double>
+            </property>
+            <property name="maximum">
+             <double>20.000000000000000</double>
+            </property>
+            <property name="singleStep">
+             <double>0.100000000000000</double>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="label_22">
+            <property name="text">
+             <string>Vertical:</string>
+            </property>
+            <property name="buddy">
+             <cstring>verticalSeparation_edit</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QSpinBox" name="verticalSeparation_edit">
+            <property name="suffix">
+             <string> ft</string>
+            </property>
+            <property name="minimum">
+             <number>100</number>
+            </property>
+            <property name="maximum">
+             <number>1000</number>
+            </property>
+            <property name="singleStep">
+             <number>100</number>
+            </property>
+            <property name="value">
+             <number>500</number>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="label_23">
+            <property name="text">
+             <string>At and above:</string>
+            </property>
+            <property name="buddy">
+             <cstring>conflictWarningFloorFL_edit</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QSpinBox" name="conflictWarningFloorFL_edit">
+            <property name="toolTip">
+             <string>Path/route conflicts will not be reported if involving aircraft under this level</string>
+            </property>
+            <property name="prefix">
+             <string>FL</string>
+            </property>
+            <property name="minimum">
+             <number>20</number>
+            </property>
+            <property name="maximum">
+             <number>300</number>
+            </property>
+            <property name="singleStep">
+             <number>10</number>
+            </property>
+            <property name="value">
+             <number>100</number>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item row="0" column="2" rowspan="2">
+        <widget class="QGroupBox" name="groupBox_3">
+         <property name="title">
+          <string>XPDR ranges</string>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_8">
+          <item>
+           <widget class="QTableView" name="xpdrRanges_tableView">
+            <property name="sizeAdjustPolicy">
+             <enum>QAbstractScrollArea::AdjustToContents</enum>
+            </property>
+            <property name="selectionMode">
+             <enum>QAbstractItemView::SingleSelection</enum>
+            </property>
+            <property name="selectionBehavior">
+             <enum>QAbstractItemView::SelectRows</enum>
+            </property>
+            <attribute name="horizontalHeaderStretchLastSection">
+             <bool>true</bool>
+            </attribute>
+            <attribute name="verticalHeaderVisible">
+             <bool>false</bool>
+            </attribute>
+           </widget>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout">
+            <item>
+             <widget class="QToolButton" name="addXpdrRange_button">
+              <property name="text">
+               <string>+</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QToolButton" name="removeXpdrRange_button">
+              <property name="text">
+               <string>–</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="ATIS_tab">
+      <attribute name="title">
+       <string>ATIS template</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_3">
+       <item>
+        <widget class="QGroupBox" name="atisTemplate_groupBox">
+         <property name="title">
+          <string>ATIS template</string>
+         </property>
+         <layout class="QFormLayout" name="formLayout">
+          <item row="0" column="0">
+           <widget class="QLabel" name="label_34">
+            <property name="text">
+             <string>Standard contents:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QLabel" name="label_28">
+            <property name="text">
+             <string>Location callsign, information letter, time of recording, runway use, weather</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="label_29">
+            <property name="text">
+             <string>Custom appendix:</string>
+            </property>
+            <property name="buddy">
+             <cstring>atisCustomAppendix_edit</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QPlainTextEdit" name="atisCustomAppendix_edit">
+            <property name="toolTip">
+             <string>Text aliases allowed</string>
+            </property>
+            <property name="tabChangesFocus">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="solo_tab">
+      <attribute name="title">
+       <string>Solo sessions</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_5">
+       <item>
+        <widget class="QGroupBox" name="soloSessions_AD_groupBox">
+         <property name="title">
+          <string>Solo AD settings</string>
+         </property>
+         <layout class="QGridLayout" name="gridLayout_3">
+          <item row="1" column="1">
+           <widget class="QSpinBox" name="TWRrangeDistance_edit">
+            <property name="suffix">
+             <string> NM</string>
+            </property>
+            <property name="minimum">
+             <number>5</number>
+            </property>
+            <property name="maximum">
+             <number>50</number>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="label_32">
+            <property name="text">
+             <string>TWR range:</string>
+            </property>
+            <property name="buddy">
+             <cstring>TWRrangeDistance_edit</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QSpinBox" name="spawnAPP_minFL_edit">
+            <property name="prefix">
+             <string>FL</string>
+            </property>
+            <property name="minimum">
+             <number>50</number>
+            </property>
+            <property name="maximum">
+             <number>250</number>
+            </property>
+            <property name="singleStep">
+             <number>10</number>
+            </property>
+            <property name="value">
+             <number>150</number>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="3">
+           <widget class="QSpinBox" name="TWRrangeCeiling_edit">
+            <property name="prefix">
+             <string>FL</string>
+            </property>
+            <property name="minimum">
+             <number>20</number>
+            </property>
+            <property name="maximum">
+             <number>100</number>
+            </property>
+            <property name="singleStep">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="2">
+           <widget class="QLabel" name="label_31">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Maximum" vsizetype="Preferred">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="text">
+             <string>and</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+            <property name="buddy">
+             <cstring>spawnAPP_maxFL_edit</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="2">
+           <widget class="QLabel" name="label_33">
+            <property name="text">
+             <string>/</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+            <property name="buddy">
+             <cstring>TWRrangeCeiling_edit</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="3">
+           <widget class="QSpinBox" name="spawnAPP_maxFL_edit">
+            <property name="prefix">
+             <string>FL</string>
+            </property>
+            <property name="minimum">
+             <number>50</number>
+            </property>
+            <property name="maximum">
+             <number>250</number>
+            </property>
+            <property name="singleStep">
+             <number>10</number>
+            </property>
+            <property name="value">
+             <number>170</number>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="0">
+           <widget class="QLabel" name="label_30">
+            <property name="text">
+             <string>APP receives aircraft between:</string>
+            </property>
+            <property name="buddy">
+             <cstring>spawnAPP_minFL_edit</cstring>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="soloSessions_CTR_groupBox">
+         <property name="title">
+          <string>Solo CTR settings</string>
+         </property>
+         <layout class="QGridLayout" name="gridLayout_2">
+          <item row="0" column="0">
+           <widget class="QLabel" name="label_35">
+            <property name="text">
+             <string>CTR receives aircraft between:</string>
+            </property>
+            <property name="buddy">
+             <cstring>spawnCTR_minFL_edit</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QSpinBox" name="spawnCTR_minFL_edit">
+            <property name="prefix">
+             <string>FL</string>
+            </property>
+            <property name="minimum">
+             <number>100</number>
+            </property>
+            <property name="maximum">
+             <number>350</number>
+            </property>
+            <property name="singleStep">
+             <number>10</number>
+            </property>
+            <property name="value">
+             <number>270</number>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="2">
+           <widget class="QLabel" name="label_36">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Maximum" vsizetype="Preferred">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="text">
+             <string>and</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+            <property name="buddy">
+             <cstring>spawnCTR_maxFL_edit</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="3">
+           <widget class="QSpinBox" name="spawnCTR_maxFL_edit">
+            <property name="prefix">
+             <string>FL</string>
+            </property>
+            <property name="minimum">
+             <number>100</number>
+            </property>
+            <property name="maximum">
+             <number>350</number>
+            </property>
+            <property name="singleStep">
+             <number>10</number>
+            </property>
+            <property name="value">
+             <number>330</number>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="label_37">
+            <property name="text">
+             <string>Hand over aircraft past:</string>
+            </property>
+            <property name="buddy">
+             <cstring>CTRrangeDistance_edit</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QSpinBox" name="CTRrangeDistance_edit">
+            <property name="suffix">
+             <string> NM</string>
+            </property>
+            <property name="minimum">
+             <number>50</number>
+            </property>
+            <property name="maximum">
+             <number>500</number>
+            </property>
+            <property name="value">
+             <number>60</number>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="2" colspan="2">
+           <widget class="QLabel" name="label_42">
+            <property name="text">
+             <string>from radar centre</string>
+            </property>
+            <property name="buddy">
+             <cstring>CTRrangeDistance_edit</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="label_39">
+            <property name="text">
+             <string>Turning points:</string>
+            </property>
+            <property name="buddy">
+             <cstring>routingPoints_edit</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="0">
+           <widget class="QLabel" name="label_41">
+            <property name="text">
+             <string>Semi-circular rule:</string>
+            </property>
+            <property name="buddy">
+             <cstring>semiCircRule_radioButton_EW</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1" colspan="3">
+           <widget class="QLineEdit" name="routingPoints_edit">
+            <property name="toolTip">
+             <string>Separate with whitespace</string>
+            </property>
+            <property name="placeholderText">
+             <string>None</string>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="1" colspan="3">
+           <layout class="QHBoxLayout" name="horizontalLayout_8">
+            <item>
+             <widget class="QRadioButton" name="semiCircRule_radioButton_EW">
+              <property name="text">
+               <string>E/W</string>
+              </property>
+              <property name="checked">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QRadioButton" name="semiCircRule_radioButton_NS">
+              <property name="text">
+               <string>N/S</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QRadioButton" name="semiCircRule_radioButton_off">
+              <property name="text">
+               <string>Off</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+         <zorder>label_39</zorder>
+         <zorder>label_35</zorder>
+         <zorder>spawnCTR_maxFL_edit</zorder>
+         <zorder>label_37</zorder>
+         <zorder>spawnCTR_minFL_edit</zorder>
+         <zorder>label_36</zorder>
+         <zorder>CTRrangeDistance_edit</zorder>
+         <zorder>label_42</zorder>
+         <zorder>routingPoints_edit</zorder>
+         <zorder>label_41</zorder>
+        </widget>
+       </item>
+       <item>
+        <spacer name="verticalSpacer_2">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+   <item>
+    <widget class="QDialogButtonBox" name="buttonBox">
+     <property name="orientation">
+      <enum>Qt::Horizontal</enum>
+     </property>
+     <property name="standardButtons">
+      <set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>XpdrCodeSpinBox</class>
+   <extends>QSpinBox</extends>
+   <header>gui.widgets.basicWidgets</header>
+  </customwidget>
+ </customwidgets>
+ <tabstops>
+  <tabstop>settings_tabs</tabstop>
+  <tabstop>radioDirectionFinding_tickBox</tabstop>
+  <tabstop>cpdlc_tickBox</tabstop>
+  <tabstop>capability_noSSR_radioButton</tabstop>
+  <tabstop>capability_modeA_radioButton</tabstop>
+  <tabstop>capability_modeC_radioButton</tabstop>
+  <tabstop>capability_modeS_radioButton</tabstop>
+  <tabstop>radarHorizontalRange_edit</tabstop>
+  <tabstop>radarFloor_edit</tabstop>
+  <tabstop>radarUpdateInterval_edit</tabstop>
+  <tabstop>stripAutoPrint_DEP_tickBox</tabstop>
+  <tabstop>stripAutoPrint_ARR_tickBox</tabstop>
+  <tabstop>stripAutoPrint_ifrOnly_tickBox</tabstop>
+  <tabstop>stripAutoPrint_leadTime_edit</tabstop>
+  <tabstop>depLdgSurfaces_tabs</tabstop>
+  <tabstop>primaryMetarStation_edit</tabstop>
+  <tabstop>radioName_edit</tabstop>
+  <tabstop>transitionAltitude_edit</tabstop>
+  <tabstop>uncontrolledVFRcode_edit</tabstop>
+  <tabstop>magneticDeclination_edit</tabstop>
+  <tabstop>horizontalSeparation_edit</tabstop>
+  <tabstop>verticalSeparation_edit</tabstop>
+  <tabstop>conflictWarningFloorFL_edit</tabstop>
+  <tabstop>xpdrRanges_tableView</tabstop>
+  <tabstop>addXpdrRange_button</tabstop>
+  <tabstop>removeXpdrRange_button</tabstop>
+  <tabstop>atisCustomAppendix_edit</tabstop>
+  <tabstop>spawnAPP_minFL_edit</tabstop>
+  <tabstop>spawnAPP_maxFL_edit</tabstop>
+  <tabstop>TWRrangeDistance_edit</tabstop>
+  <tabstop>TWRrangeCeiling_edit</tabstop>
+  <tabstop>spawnCTR_minFL_edit</tabstop>
+  <tabstop>spawnCTR_maxFL_edit</tabstop>
+  <tabstop>CTRrangeDistance_edit</tabstop>
+  <tabstop>routingPoints_edit</tabstop>
+  <tabstop>semiCircRule_radioButton_EW</tabstop>
+  <tabstop>semiCircRule_radioButton_NS</tabstop>
+  <tabstop>semiCircRule_radioButton_off</tabstop>
+ </tabstops>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>buttonBox</sender>
+   <signal>rejected()</signal>
+   <receiver>locationSettingsDialog</receiver>
+   <slot>reject()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>406</x>
+     <y>487</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>286</x>
+     <y>251</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
+</ui>

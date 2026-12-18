@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>soloSystemSettingsDialog</class>
+ <widget class="QDialog" name="soloSystemSettingsDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>693</width>
+    <height>470</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Solo system settings</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QGroupBox" name="groupBox_6">
+     <property name="title">
+      <string>Traffic generator</string>
+     </property>
+     <layout class="QFormLayout" name="formLayout_8">
+      <item row="0" column="0">
+       <widget class="QLabel" name="label">
+        <property name="text">
+         <string>ACFT types to spawn:</string>
+        </property>
+        <property name="buddy">
+         <cstring>soloAircraftTypes_edit</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <layout class="QHBoxLayout" name="horizontalLayout">
+        <item>
+         <widget class="QPlainTextEdit" name="soloAircraftTypes_edit">
+          <property name="toolTip">
+           <string>Enter one aircraft type designator per line</string>
+          </property>
+          <property name="tabChangesFocus">
+           <bool>true</bool>
+          </property>
+          <property name="backgroundVisible">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="label_32">
+          <property name="font">
+           <font>
+            <italic>true</italic>
+           </font>
+          </property>
+          <property name="text">
+           <string>Types unsuitable for a chosen location (e.g. with no runway to land on), or missing crucial information (e.g. cruise speed) will be ignored.</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
+          </property>
+          <property name="wordWrap">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item row="1" column="0" colspan="2">
+       <widget class="QCheckBox" name="restrictAirlineChoiceToLiveries_tickBox">
+        <property name="toolTip">
+         <string>Edit choice in &quot;resources/acft/icao2fgfs&quot;</string>
+        </property>
+        <property name="text">
+         <string>Restrict commercial airline choice in AD mode to available liveries if any are listed for the type</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="0" colspan="2">
+       <widget class="QCheckBox" name="preferEntryExitAirports_tickBox">
+        <property name="toolTip">
+         <string>Better routes on strips, but more repetitive if only few choices given in &quot;resources/nav/AD-entry-exit&quot;</string>
+        </property>
+        <property name="text">
+         <string>Prefer airports with known entry/exit points for routes from/to present location</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="speechRecognition_groupBox">
+     <property name="title">
+      <string>Voice instruction recognition</string>
+     </property>
+     <layout class="QFormLayout" name="formLayout_9">
+      <item row="0" column="0" colspan="2">
+       <widget class="QLabel" name="label_12">
+        <property name="font">
+         <font>
+          <italic>true</italic>
+         </font>
+        </property>
+        <property name="text">
+         <string>Requires PyAudio and PocketSphinx</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="label_22">
+        <property name="text">
+         <string>Sphinx acoustic model:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <layout class="QHBoxLayout" name="horizontalLayout_7">
+        <item>
+         <widget class="QLineEdit" name="sphinxAcousticModel_edit">
+          <property name="toolTip">
+           <string>Directory entry</string>
+          </property>
+          <property name="placeholderText">
+           <string>Default &quot;en-us&quot; model</string>
+          </property>
+          <property name="clearButtonEnabled">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="browseForSphinxAcousticModel_button">
+          <property name="toolTip">
+           <string>Browse</string>
+          </property>
+          <property name="text">
+           <string>...</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QDialogButtonBox" name="buttonBox">
+     <property name="orientation">
+      <enum>Qt::Horizontal</enum>
+     </property>
+     <property name="standardButtons">
+      <set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <tabstops>
+  <tabstop>soloAircraftTypes_edit</tabstop>
+  <tabstop>restrictAirlineChoiceToLiveries_tickBox</tabstop>
+  <tabstop>preferEntryExitAirports_tickBox</tabstop>
+  <tabstop>sphinxAcousticModel_edit</tabstop>
+  <tabstop>browseForSphinxAcousticModel_button</tabstop>
+ </tabstops>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>buttonBox</sender>
+   <signal>rejected()</signal>
+   <receiver>soloSystemSettingsDialog</receiver>
+   <slot>reject()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>510</x>
+     <y>543</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>304</x>
+     <y>392</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
+</ui>

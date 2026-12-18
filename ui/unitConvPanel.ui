@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>unitConversionPanel</class>
+ <widget class="QWidget" name="unitConversionPanel">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>250</width>
+    <height>493</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Unit conversions</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QGroupBox" name="groupBox_5">
+     <property name="toolTip">
+      <string>Synchronises with radar measuring tool (distance) and primary METAR station updates (prevailing visibility)</string>
+     </property>
+     <property name="title">
+      <string>Horizontal distances</string>
+     </property>
+     <layout class="QGridLayout" name="gridLayout_3">
+      <item row="0" column="0">
+       <widget class="QDoubleSpinBox" name="horizDist_NM_edit">
+        <property name="toolTip">
+         <string>Nautical miles</string>
+        </property>
+        <property name="suffix">
+         <string> NM</string>
+        </property>
+        <property name="decimals">
+         <number>1</number>
+        </property>
+        <property name="maximum">
+         <double>25000.000000000000000</double>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QDoubleSpinBox" name="horizDist_mi_edit">
+        <property name="toolTip">
+         <string>Statute miles</string>
+        </property>
+        <property name="suffix">
+         <string> mi</string>
+        </property>
+        <property name="decimals">
+         <number>1</number>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QDoubleSpinBox" name="horizDist_km_edit">
+        <property name="toolTip">
+         <string>Kilometres</string>
+        </property>
+        <property name="suffix">
+         <string> km</string>
+        </property>
+        <property name="decimals">
+         <number>1</number>
+        </property>
+       </widget>
+      </item>
+     </layout>
+     <zorder>horizDist_km_edit</zorder>
+     <zorder>horizDist_NM_edit</zorder>
+     <zorder>horizDist_mi_edit</zorder>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="groupBox_4">
+     <property name="toolTip">
+      <string>Synchronises with radar contact selection change (alt. AMSL or FL if over TA)</string>
+     </property>
+     <property name="title">
+      <string>Altitudes/heights</string>
+     </property>
+     <layout class="QGridLayout" name="gridLayout_4">
+      <item row="0" column="1">
+       <widget class="QDoubleSpinBox" name="alt_m_edit">
+        <property name="toolTip">
+         <string>Metres</string>
+        </property>
+        <property name="suffix">
+         <string> m</string>
+        </property>
+        <property name="decimals">
+         <number>1</number>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="0">
+       <widget class="QDoubleSpinBox" name="alt_ft_edit">
+        <property name="toolTip">
+         <string>Feet</string>
+        </property>
+        <property name="suffix">
+         <string> ft</string>
+        </property>
+        <property name="decimals">
+         <number>1</number>
+        </property>
+        <property name="maximum">
+         <double>50000.000000000000000</double>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="groupBox_3">
+     <property name="toolTip">
+      <string>Synchronises with radar contact selection change (ground speed) and primary METAR station updates (wind speed)</string>
+     </property>
+     <property name="title">
+      <string>Speeds</string>
+     </property>
+     <layout class="QGridLayout" name="gridLayout_2">
+      <item row="1" column="1">
+       <widget class="QDoubleSpinBox" name="speed_mps_edit">
+        <property name="toolTip">
+         <string>Metres per second</string>
+        </property>
+        <property name="suffix">
+         <string> m/s</string>
+        </property>
+        <property name="decimals">
+         <number>1</number>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QDoubleSpinBox" name="speed_mph_edit">
+        <property name="toolTip">
+         <string>Miles per hour</string>
+        </property>
+        <property name="suffix">
+         <string> mph</string>
+        </property>
+        <property name="decimals">
+         <number>1</number>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QDoubleSpinBox" name="speed_kmh_edit">
+        <property name="toolTip">
+         <string>Kilometres per hour</string>
+        </property>
+        <property name="suffix">
+         <string> km/h</string>
+        </property>
+        <property name="decimals">
+         <number>1</number>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="0">
+       <widget class="QDoubleSpinBox" name="speed_kt_edit">
+        <property name="toolTip">
+         <string>Knots</string>
+        </property>
+        <property name="suffix">
+         <string> kt</string>
+        </property>
+        <property name="decimals">
+         <number>1</number>
+        </property>
+        <property name="maximum">
+         <double>2000.000000000000000</double>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="groupBox">
+     <property name="toolTip">
+      <string>Synchronises with primary METAR station updates (temperature)</string>
+     </property>
+     <property name="title">
+      <string>Temperatures</string>
+     </property>
+     <layout class="QGridLayout" name="gridLayout_5">
+      <item row="0" column="0">
+       <widget class="QDoubleSpinBox" name="temp_C_edit">
+        <property name="toolTip">
+         <string>Degrees Celsius</string>
+        </property>
+        <property name="suffix">
+         <string> °C</string>
+        </property>
+        <property name="decimals">
+         <number>1</number>
+        </property>
+        <property name="minimum">
+         <double>-100.000000000000000</double>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QDoubleSpinBox" name="temp_F_edit">
+        <property name="toolTip">
+         <string>Degrees Fahrenheit</string>
+        </property>
+        <property name="suffix">
+         <string> °F</string>
+        </property>
+        <property name="decimals">
+         <number>1</number>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="groupBox_6">
+     <property name="toolTip">
+      <string>Synchronises with primary METAR station updates (QNH)</string>
+     </property>
+     <property name="title">
+      <string>Pressures</string>
+     </property>
+     <layout class="QGridLayout" name="gridLayout">
+      <item row="0" column="1">
+       <widget class="QDoubleSpinBox" name="pressure_inHg_edit">
+        <property name="toolTip">
+         <string>Inches of mercury</string>
+        </property>
+        <property name="suffix">
+         <string> inHg</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="0">
+       <widget class="QDoubleSpinBox" name="pressure_hPa_edit">
+        <property name="toolTip">
+         <string>Hectopascals</string>
+        </property>
+        <property name="suffix">
+         <string> hPa</string>
+        </property>
+        <property name="decimals">
+         <number>1</number>
+        </property>
+        <property name="minimum">
+         <double>950.000000000000000</double>
+        </property>
+        <property name="maximum">
+         <double>1050.000000000000000</double>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <spacer name="verticalSpacer">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>40</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+   <item>
+    <widget class="QPushButton" name="close_button">
+     <property name="text">
+      <string>Close</string>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <tabstops>
+  <tabstop>horizDist_NM_edit</tabstop>
+  <tabstop>horizDist_km_edit</tabstop>
+  <tabstop>horizDist_mi_edit</tabstop>
+  <tabstop>alt_ft_edit</tabstop>
+  <tabstop>alt_m_edit</tabstop>
+  <tabstop>speed_kt_edit</tabstop>
+  <tabstop>speed_kmh_edit</tabstop>
+  <tabstop>speed_mph_edit</tabstop>
+  <tabstop>speed_mps_edit</tabstop>
+  <tabstop>temp_C_edit</tabstop>
+  <tabstop>temp_F_edit</tabstop>
+  <tabstop>pressure_hPa_edit</tabstop>
+  <tabstop>pressure_inHg_edit</tabstop>
+  <tabstop>close_button</tabstop>
+ </tabstops>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>close_button</sender>
+   <signal>clicked()</signal>
+   <receiver>unitConversionPanel</receiver>
+   <slot>hide()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>180</x>
+     <y>424</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>193</x>
+     <y>442</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
+</ui>

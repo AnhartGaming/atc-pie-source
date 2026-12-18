@@ -31,3 +31,4 @@ OUTPUT/*
 .*
 **/__pycache__
 venv
+resources/x-plane/apt.dat

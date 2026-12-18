@@ -1,0 +1,1051 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>generalSettingsDialog</class>
+ <widget class="QDialog" name="generalSettingsDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>895</width>
+    <height>505</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>General settings</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout_4">
+   <item>
+    <widget class="QTabWidget" name="settings_tabs">
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
+     <widget class="QWidget" name="strips_tab">
+      <attribute name="title">
+       <string>Strips</string>
+      </attribute>
+      <layout class="QGridLayout" name="gridLayout_4">
+       <item row="1" column="2">
+        <widget class="QGroupBox" name="groupBox">
+         <property name="title">
+          <string>Received strip auto-link on callsign match</string>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout">
+          <item>
+           <widget class="QCheckBox" name="autoLinkStripModeS_tickBox">
+            <property name="text">
+             <string>to radar contact (mode S)</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QCheckBox" name="autoLinkStripOpenFpl_tickBox">
+            <property name="text">
+             <string>to open flight plan</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <spacer name="horizontalSpacer_3">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::Fixed</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item row="0" column="2">
+        <widget class="QGroupBox" name="groupBox_7">
+         <property name="title">
+          <string>Blank detail auto-fill</string>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_8">
+          <item>
+           <widget class="QCheckBox" name="autoFillStripFromXPDR_tickBox">
+            <property name="text">
+             <string>on links to transponders</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QCheckBox" name="autoFillStripFromFPL_tickBox">
+            <property name="text">
+             <string>on links to flight plans</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QCheckBox" name="autoFillStripBeforeHandovers_tickBox">
+            <property name="text">
+             <string>from all links before handovers</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item row="0" column="0">
+        <widget class="QGroupBox" name="groupBox_6">
+         <property name="title">
+          <string>Display</string>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_5">
+          <item>
+           <widget class="QCheckBox" name="cpdlcStatusIntegrationToStrips_tickBox">
+            <property name="text">
+             <string>CPDLC status and warnings</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QCheckBox" name="routeVectWarnings_tickBox">
+            <property name="toolTip">
+             <string>Display &quot;!!vect&quot; and &quot;!!route&quot; warnings on strips</string>
+            </property>
+            <property name="text">
+             <string>Unfollowed vector/route warnings</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QCheckBox" name="verticalRwyBoxLayout_tickBox">
+            <property name="text">
+             <string>Vertical RWY box layout</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QGroupBox" name="groupBox_5">
+         <property name="title">
+          <string>Confirmations</string>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_7">
+          <item>
+           <widget class="QCheckBox" name="confirmHandovers_tickBox">
+            <property name="toolTip">
+             <string>Confirm all handovers</string>
+            </property>
+            <property name="text">
+             <string>Strip handovers</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QCheckBox" name="confirmLossyStripReleases_tickBox">
+            <property name="toolTip">
+             <string>Confirm shelving strips linked to FPLs with local changes or mismatching details</string>
+            </property>
+            <property name="text">
+             <string>Lossy shelving</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QCheckBox" name="confirmLinkedStripDeletions_tickBox">
+            <property name="toolTip">
+             <string>Confirm deleting linked strips</string>
+            </property>
+            <property name="text">
+             <string>Linked strip deletions</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="radar_tab">
+      <attribute name="title">
+       <string>Radar &amp;&amp; spacing</string>
+      </attribute>
+      <layout class="QHBoxLayout" name="horizontalLayout">
+       <item>
+        <layout class="QVBoxLayout" name="verticalLayout_15">
+         <item>
+          <widget class="QGroupBox" name="groupBox_13">
+           <property name="title">
+            <string>Contacts</string>
+           </property>
+           <layout class="QFormLayout" name="formLayout_5">
+            <item row="1" column="0">
+             <widget class="QLabel" name="label_22">
+              <property name="text">
+               <string>History trace time:</string>
+              </property>
+              <property name="buddy">
+               <cstring>positionHistoryTraceTime_edit</cstring>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="1">
+             <widget class="QSpinBox" name="positionHistoryTraceTime_edit">
+              <property name="specialValueText">
+               <string>No trace</string>
+              </property>
+              <property name="suffix">
+               <string> min</string>
+              </property>
+              <property name="maximum">
+               <number>15</number>
+              </property>
+             </widget>
+            </item>
+            <item row="2" column="0">
+             <widget class="QLabel" name="label_21">
+              <property name="text">
+               <string>Tolerated invisible sweeps:</string>
+              </property>
+              <property name="buddy">
+               <cstring>toleratedInvisibleSweeps_edit</cstring>
+              </property>
+             </widget>
+            </item>
+            <item row="2" column="1">
+             <widget class="QSpinBox" name="toleratedInvisibleSweeps_edit">
+              <property name="toolTip">
+               <string>Number of sweeps without contact (&quot;?&quot; on scope) before reporting a linked aircraft lost</string>
+              </property>
+             </widget>
+            </item>
+            <item row="0" column="1">
+             <layout class="QHBoxLayout" name="horizontalLayout_2">
+              <item>
+               <widget class="QRadioButton" name="sweepDispUpdate_radioButton">
+                <property name="text">
+                 <string>follow sweep</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QRadioButton" name="syncDispUpdate_radioButton">
+                <property name="text">
+                 <string>sync blips</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="horizontalSpacer_5">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>40</width>
+                  <height>20</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+             </layout>
+            </item>
+            <item row="0" column="0">
+             <widget class="QLabel" name="label_9">
+              <property name="text">
+               <string>Position updates:</string>
+              </property>
+              <property name="buddy">
+               <cstring>sweepDispUpdate_radioButton</cstring>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QGroupBox" name="groupBox_3">
+           <property name="title">
+            <string>Tags</string>
+           </property>
+           <layout class="QFormLayout" name="formLayout_3">
+            <property name="fieldGrowthPolicy">
+             <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+            </property>
+            <item row="0" column="0">
+             <widget class="QLabel" name="label_2">
+              <property name="text">
+               <string>FL/speed line:</string>
+              </property>
+              <property name="buddy">
+               <cstring>flSpeedLine2_radioButton</cstring>
+              </property>
+             </widget>
+            </item>
+            <item row="0" column="1">
+             <layout class="QHBoxLayout" name="horizontalLayout_4">
+              <item>
+               <widget class="QRadioButton" name="flSpeedLine2_radioButton">
+                <property name="text">
+                 <string>under callsign</string>
+                </property>
+                <attribute name="buttonGroup">
+                 <string notr="true">flSpeedLine_buttonGroup</string>
+                </attribute>
+               </widget>
+              </item>
+              <item>
+               <widget class="QRadioButton" name="flSpeedLine3_radioButton">
+                <property name="text">
+                 <string>at bottom</string>
+                </property>
+                <attribute name="buttonGroup">
+                 <string notr="true">flSpeedLine_buttonGroup</string>
+                </attribute>
+               </widget>
+              </item>
+              <item>
+               <spacer name="horizontalSpacer_6">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>40</width>
+                  <height>20</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+             </layout>
+            </item>
+            <item row="1" column="0">
+             <widget class="QLabel" name="label_13">
+              <property name="text">
+               <string>Speeds in knots:</string>
+              </property>
+              <property name="buddy">
+               <cstring>tagSpeedUnits_radioButton</cstring>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="1">
+             <layout class="QHBoxLayout" name="horizontalLayout_3">
+              <item>
+               <widget class="QRadioButton" name="tagSpeedUnits_radioButton">
+                <property name="text">
+                 <string>units</string>
+                </property>
+                <attribute name="buttonGroup">
+                 <string notr="true">speed_buttonGroup</string>
+                </attribute>
+               </widget>
+              </item>
+              <item>
+               <widget class="QRadioButton" name="tagSpeedTens_radioButton">
+                <property name="text">
+                 <string>tens</string>
+                </property>
+                <attribute name="buttonGroup">
+                 <string notr="true">speed_buttonGroup</string>
+                </attribute>
+               </widget>
+              </item>
+              <item>
+               <spacer name="horizontalSpacer_4">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>40</width>
+                  <height>20</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+             </layout>
+            </item>
+            <item row="2" column="1">
+             <layout class="QHBoxLayout" name="horizontalLayout_7">
+              <item>
+               <widget class="QRadioButton" name="wtcNotShown_radioButton">
+                <property name="text">
+                 <string>not shown</string>
+                </property>
+                <attribute name="buttonGroup">
+                 <string notr="true">wtc_buttonGroup</string>
+                </attribute>
+               </widget>
+              </item>
+              <item>
+               <widget class="QRadioButton" name="wtcFollowsType_radioButton">
+                <property name="text">
+                 <string>after ACFT type</string>
+                </property>
+                <attribute name="buttonGroup">
+                 <string notr="true">wtc_buttonGroup</string>
+                </attribute>
+               </widget>
+              </item>
+              <item>
+               <widget class="QRadioButton" name="wtcFollowsSpeed_radioButton">
+                <property name="text">
+                 <string>after speed</string>
+                </property>
+                <attribute name="buttonGroup">
+                 <string notr="true">wtc_buttonGroup</string>
+                </attribute>
+               </widget>
+              </item>
+              <item>
+               <spacer name="horizontalSpacer_7">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>40</width>
+                  <height>20</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+             </layout>
+            </item>
+            <item row="3" column="0" colspan="2">
+             <widget class="QCheckBox" name="interpretXpdrFl_tickBox">
+              <property name="toolTip">
+               <string>Switch from fixed 3-digit format to FL/alt. reading based on TA and QNH</string>
+              </property>
+              <property name="text">
+               <string>Interpret transponder altitudes</string>
+              </property>
+             </widget>
+            </item>
+            <item row="2" column="0">
+             <widget class="QLabel" name="label_12">
+              <property name="text">
+               <string>Wake turb. cat.:</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <spacer name="horizontalSpacer_2">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::Fixed</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <layout class="QVBoxLayout" name="verticalLayout_16">
+         <item>
+          <widget class="QGroupBox" name="groupBox_2">
+           <property name="title">
+            <string>Vector/route deviation tolerance</string>
+           </property>
+           <layout class="QFormLayout" name="formLayout">
+            <property name="fieldGrowthPolicy">
+             <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+            </property>
+            <item row="0" column="0">
+             <widget class="QLabel" name="label_4">
+              <property name="text">
+               <string>Heading:</string>
+              </property>
+              <property name="buddy">
+               <cstring>headingTolerance_edit</cstring>
+              </property>
+             </widget>
+            </item>
+            <item row="0" column="1">
+             <widget class="QSpinBox" name="headingTolerance_edit">
+              <property name="suffix">
+               <string>°</string>
+              </property>
+              <property name="maximum">
+               <number>45</number>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="0">
+             <widget class="QLabel" name="label_5">
+              <property name="text">
+               <string>Altitude:</string>
+              </property>
+              <property name="buddy">
+               <cstring>altitudeTolerance_edit</cstring>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="1">
+             <widget class="QSpinBox" name="altitudeTolerance_edit">
+              <property name="suffix">
+               <string> ft</string>
+              </property>
+              <property name="maximum">
+               <number>1000</number>
+              </property>
+              <property name="singleStep">
+               <number>10</number>
+              </property>
+             </widget>
+            </item>
+            <item row="2" column="0">
+             <widget class="QLabel" name="label_6">
+              <property name="text">
+               <string>Speed:</string>
+              </property>
+              <property name="buddy">
+               <cstring>speedTolerance_edit</cstring>
+              </property>
+             </widget>
+            </item>
+            <item row="2" column="1">
+             <widget class="QSpinBox" name="speedTolerance_edit">
+              <property name="suffix">
+               <string> kt</string>
+              </property>
+              <property name="maximum">
+               <number>100</number>
+              </property>
+              <property name="singleStep">
+               <number>5</number>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QGroupBox" name="groupBox_4">
+           <property name="title">
+            <string>Route conflict warnings</string>
+           </property>
+           <layout class="QFormLayout" name="formLayout_2">
+            <item row="0" column="0">
+             <widget class="QLabel" name="label_7">
+              <property name="text">
+               <string>Anticipation time:</string>
+              </property>
+              <property name="buddy">
+               <cstring>conflictWarningTime_edit</cstring>
+              </property>
+             </widget>
+            </item>
+            <item row="0" column="1">
+             <widget class="QSpinBox" name="conflictWarningTime_edit">
+              <property name="suffix">
+               <string> min</string>
+              </property>
+              <property name="minimum">
+               <number>1</number>
+              </property>
+              <property name="maximum">
+               <number>10</number>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="0">
+             <widget class="QLabel" name="label_11">
+              <property name="text">
+               <string>Traffic to consider:</string>
+              </property>
+              <property name="buddy">
+               <cstring>trafficConsidered_select</cstring>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="1">
+             <widget class="QComboBox" name="trafficConsidered_select">
+              <item>
+               <property name="text">
+                <string>Exclude VFR</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>Marked IFR only</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>All controlled traffic</string>
+               </property>
+              </item>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QGroupBox" name="groupBox_14">
+           <property name="title">
+            <string>Sequence optimisation suggestions</string>
+           </property>
+           <layout class="QFormLayout" name="formLayout_7">
+            <item row="0" column="0">
+             <widget class="QLabel" name="label_14">
+              <property name="text">
+               <string>Minimum combined gain:</string>
+              </property>
+              <property name="buddy">
+               <cstring>hintOpt_minCombinedGain_edit</cstring>
+              </property>
+             </widget>
+            </item>
+            <item row="0" column="1">
+             <widget class="QSpinBox" name="hintOpt_minCombinedGain_edit">
+              <property name="specialValueText">
+               <string>Show all</string>
+              </property>
+              <property name="suffix">
+               <string> min</string>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="0">
+             <widget class="QLabel" name="label_15">
+              <property name="text">
+               <string>Maximum ACFT time loss:</string>
+              </property>
+              <property name="buddy">
+               <cstring>hintOpt_maxAcftLoss_edit</cstring>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="1">
+             <widget class="QSpinBox" name="hintOpt_maxAcftLoss_edit">
+              <property name="suffix">
+               <string> min</string>
+              </property>
+              <property name="minimum">
+               <number>1</number>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="CPDLC_tab">
+      <attribute name="title">
+       <string>CPDLC</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_10">
+       <item>
+        <widget class="QGroupBox" name="groupBox_12">
+         <property name="title">
+          <string>General</string>
+         </property>
+         <layout class="QFormLayout" name="formLayout_4">
+          <property name="fieldGrowthPolicy">
+           <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+          </property>
+          <item row="0" column="0">
+           <widget class="QLabel" name="label_3">
+            <property name="text">
+             <string>Timeout for messages and proposed transfers:</string>
+            </property>
+            <property name="buddy">
+             <cstring>cpdlcTimeout_edit</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QSpinBox" name="cpdlcTimeout_edit">
+            <property name="specialValueText">
+             <string>None</string>
+            </property>
+            <property name="suffix">
+             <string> s</string>
+            </property>
+            <property name="maximum">
+             <number>120</number>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0" colspan="2">
+           <widget class="QCheckBox" name="cpdlcAutoComu9Messages_tickBox">
+            <property name="toolTip">
+             <string>Automatically send a COMU-9 message to accepted ACFT, including location code and radio name if available</string>
+            </property>
+            <property name="text">
+             <string>Send &quot;CURRENT ATC UNIT&quot; to accepted ACFT</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0" colspan="2">
+           <widget class="QCheckBox" name="cpdlcXfrAcceptedSendsStrip_tickBox">
+            <property name="toolTip">
+             <string>Automatically send matching strip to data authority accepting a transfer</string>
+            </property>
+            <property name="text">
+             <string>Send matching strip to ATC accepting transfer</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="groupBox_9">
+         <property name="title">
+          <string>Windows</string>
+         </property>
+         <layout class="QFormLayout" name="formLayout_8">
+          <item row="0" column="0" colspan="2">
+           <widget class="QCheckBox" name="cpdlcRaiseWindows_tickBox">
+            <property name="toolTip">
+             <string>Open/raise windows on incoming connections, requests and detected problems</string>
+            </property>
+            <property name="text">
+             <string>Open/raise windows on incoming connections, requests and detected problems</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0" colspan="2">
+           <widget class="QCheckBox" name="cpdlcCloseWindows_tickBox">
+            <property name="text">
+             <string>Close windows on termination if no problem detected</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="knownAcft_tab">
+      <attribute name="title">
+       <string>Known ACFT</string>
+      </attribute>
+      <layout class="QHBoxLayout" name="horizontalLayout_5">
+       <item>
+        <widget class="QGroupBox" name="knownAircraft_groupBox">
+         <property name="title">
+          <string>Enable ACFT type auto-fill in detail sheets</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_13">
+          <item>
+           <widget class="QTableView" name="knownAcft_tableView">
+            <property name="selectionMode">
+             <enum>QAbstractItemView::SingleSelection</enum>
+            </property>
+            <property name="selectionBehavior">
+             <enum>QAbstractItemView::SelectRows</enum>
+            </property>
+            <attribute name="horizontalHeaderStretchLastSection">
+             <bool>true</bool>
+            </attribute>
+            <attribute name="verticalHeaderVisible">
+             <bool>false</bool>
+            </attribute>
+           </widget>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_6">
+            <item>
+             <widget class="QToolButton" name="addKnownAcft_button">
+              <property name="text">
+               <string>+</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QToolButton" name="removeKnownAcft_button">
+              <property name="text">
+               <string>–</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="label_16">
+         <property name="font">
+          <font>
+           <italic>true</italic>
+          </font>
+         </property>
+         <property name="text">
+          <string>Rows with empty values will not be saved.</string>
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="textMessaging_tab">
+      <attribute name="title">
+       <string>Text messaging</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_2">
+       <item>
+        <widget class="QGroupBox" name="groupBox_10">
+         <property name="title">
+          <string>ATC messaging</string>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_3">
+          <item>
+           <widget class="QCheckBox" name="autoAtcChatWindowPopUp_tickBox">
+            <property name="text">
+             <string>Automatically raise panel on incoming private messages</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QCheckBox" name="notifyPublicChatRoomMsg_tickBox">
+            <property name="text">
+             <string>Include public channel messages to sound and status bar notifications</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="groupBox_8">
+         <property name="title">
+          <string>Text radio</string>
+         </property>
+         <layout class="QGridLayout" name="gridLayout_2">
+          <item row="0" column="0">
+           <layout class="QFormLayout" name="formLayout_6">
+            <property name="fieldGrowthPolicy">
+             <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+            </property>
+            <item row="0" column="0">
+             <widget class="QLabel" name="label">
+              <property name="text">
+               <string>Keep messages visible:</string>
+              </property>
+              <property name="buddy">
+               <cstring>textMessagesVisibleTime_edit</cstring>
+              </property>
+             </widget>
+            </item>
+            <item row="0" column="1">
+             <widget class="QSpinBox" name="textMessagesVisibleTime_edit">
+              <property name="specialValueText">
+               <string>Forever</string>
+              </property>
+              <property name="suffix">
+               <string> min</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item row="0" column="1">
+           <spacer name="horizontalSpacer">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item row="1" column="0" colspan="2">
+           <layout class="QGridLayout" name="gridLayout">
+            <item row="1" column="0" rowspan="3">
+             <widget class="QListView" name="messageList_view">
+              <property name="dragDropMode">
+               <enum>QAbstractItemView::InternalMove</enum>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="1">
+             <widget class="QToolButton" name="addMsgPreset_button">
+              <property name="text">
+               <string>+</string>
+              </property>
+             </widget>
+            </item>
+            <item row="2" column="1">
+             <widget class="QToolButton" name="rmMsgPreset_button">
+              <property name="text">
+               <string>–</string>
+              </property>
+             </widget>
+            </item>
+            <item row="3" column="1">
+             <spacer name="verticalSpacer">
+              <property name="orientation">
+               <enum>Qt::Vertical</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>81</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item row="0" column="0" colspan="2">
+             <widget class="QLabel" name="label_10">
+              <property name="text">
+               <string>Preset messages (add, remove or reorder messages below):</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+         <zorder>horizontalSpacer</zorder>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="notifications_tab">
+      <attribute name="title">
+       <string>Notifications</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_12">
+       <item>
+        <widget class="QGroupBox" name="groupBox_11">
+         <property name="title">
+          <string>Sounds</string>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_11">
+          <item>
+           <widget class="QListView" name="soundNotification_listView"/>
+          </item>
+          <item>
+           <widget class="QLabel" name="label_8">
+            <property name="text">
+             <string>(*) not logged in the notification panel</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QCheckBox" name="pttMutesSounds_tickBox">
+         <property name="text">
+          <string>PTT mutes notification sounds (recommended if not using a headset)</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+   <item>
+    <widget class="QDialogButtonBox" name="buttonBox">
+     <property name="orientation">
+      <enum>Qt::Horizontal</enum>
+     </property>
+     <property name="standardButtons">
+      <set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <tabstops>
+  <tabstop>settings_tabs</tabstop>
+  <tabstop>cpdlcStatusIntegrationToStrips_tickBox</tabstop>
+  <tabstop>routeVectWarnings_tickBox</tabstop>
+  <tabstop>verticalRwyBoxLayout_tickBox</tabstop>
+  <tabstop>confirmHandovers_tickBox</tabstop>
+  <tabstop>confirmLossyStripReleases_tickBox</tabstop>
+  <tabstop>confirmLinkedStripDeletions_tickBox</tabstop>
+  <tabstop>autoFillStripFromXPDR_tickBox</tabstop>
+  <tabstop>autoFillStripFromFPL_tickBox</tabstop>
+  <tabstop>autoFillStripBeforeHandovers_tickBox</tabstop>
+  <tabstop>autoLinkStripModeS_tickBox</tabstop>
+  <tabstop>autoLinkStripOpenFpl_tickBox</tabstop>
+  <tabstop>sweepDispUpdate_radioButton</tabstop>
+  <tabstop>syncDispUpdate_radioButton</tabstop>
+  <tabstop>positionHistoryTraceTime_edit</tabstop>
+  <tabstop>toleratedInvisibleSweeps_edit</tabstop>
+  <tabstop>flSpeedLine2_radioButton</tabstop>
+  <tabstop>flSpeedLine3_radioButton</tabstop>
+  <tabstop>tagSpeedUnits_radioButton</tabstop>
+  <tabstop>tagSpeedTens_radioButton</tabstop>
+  <tabstop>wtcNotShown_radioButton</tabstop>
+  <tabstop>wtcFollowsType_radioButton</tabstop>
+  <tabstop>wtcFollowsSpeed_radioButton</tabstop>
+  <tabstop>interpretXpdrFl_tickBox</tabstop>
+  <tabstop>headingTolerance_edit</tabstop>
+  <tabstop>altitudeTolerance_edit</tabstop>
+  <tabstop>speedTolerance_edit</tabstop>
+  <tabstop>conflictWarningTime_edit</tabstop>
+  <tabstop>trafficConsidered_select</tabstop>
+  <tabstop>hintOpt_minCombinedGain_edit</tabstop>
+  <tabstop>hintOpt_maxAcftLoss_edit</tabstop>
+  <tabstop>cpdlcTimeout_edit</tabstop>
+  <tabstop>cpdlcAutoComu9Messages_tickBox</tabstop>
+  <tabstop>cpdlcXfrAcceptedSendsStrip_tickBox</tabstop>
+  <tabstop>cpdlcRaiseWindows_tickBox</tabstop>
+  <tabstop>cpdlcCloseWindows_tickBox</tabstop>
+  <tabstop>knownAircraft_groupBox</tabstop>
+  <tabstop>knownAcft_tableView</tabstop>
+  <tabstop>addKnownAcft_button</tabstop>
+  <tabstop>removeKnownAcft_button</tabstop>
+  <tabstop>autoAtcChatWindowPopUp_tickBox</tabstop>
+  <tabstop>notifyPublicChatRoomMsg_tickBox</tabstop>
+  <tabstop>textMessagesVisibleTime_edit</tabstop>
+  <tabstop>messageList_view</tabstop>
+  <tabstop>addMsgPreset_button</tabstop>
+  <tabstop>rmMsgPreset_button</tabstop>
+  <tabstop>soundNotification_listView</tabstop>
+  <tabstop>pttMutesSounds_tickBox</tabstop>
+ </tabstops>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>buttonBox</sender>
+   <signal>rejected()</signal>
+   <receiver>generalSettingsDialog</receiver>
+   <slot>reject()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>424</x>
+     <y>495</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>286</x>
+     <y>251</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
+ <buttongroups>
+  <buttongroup name="wtc_buttonGroup"/>
+  <buttongroup name="flSpeedLine_buttonGroup"/>
+  <buttongroup name="speed_buttonGroup"/>
+ </buttongroups>
+</ui>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>selectionInfoToolbarWidget</class>
+ <widget class="QWidget" name="selectionInfoToolbarWidget">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>382</width>
+    <height>43</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Selection info</string>
+  </property>
+  <layout class="QHBoxLayout" name="horizontalLayout">
+   <item>
+    <widget class="QLabel" name="selection_info">
+     <property name="text">
+      <string>###</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QToolButton" name="flag_toggle">
+     <property name="toolTip">
+      <string>Flag</string>
+     </property>
+     <property name="text">
+      <string>F</string>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QToolButton" name="ignore_toggle">
+     <property name="toolTip">
+      <string>Ignore</string>
+     </property>
+     <property name="text">
+      <string>I</string>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QToolButton" name="cheat_toggle">
+     <property name="toolTip">
+      <string>Cheat</string>
+     </property>
+     <property name="text">
+      <string>C</string>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <tabstops>
+  <tabstop>flag_toggle</tabstop>
+  <tabstop>ignore_toggle</tabstop>
+  <tabstop>cheat_toggle</tabstop>
+ </tabstops>
+ <resources/>
+ <connections/>
+</ui>
